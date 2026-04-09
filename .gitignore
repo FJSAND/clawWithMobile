@@ -1,0 +1,30 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Model weights (too large for git)
+*.safetensors
+*.gguf
+*.bin
+gemma-*/
+Qwen*/
+
+# Claude Code (not part of the app)
+claude-code/
+
+# hrhg-guide skill (private, do not upload)
+skills_default/hrhg-guide/
+
+# Secrets
+*.pem
+*.p12
+*.key
