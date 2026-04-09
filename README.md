@@ -2,6 +2,8 @@
 
 **在 iPhone 上运行本地大语言模型的 iOS App**，基于 [MLX Swift](https://github.com/ml-explore/mlx-swift-lm) 框架，无需联网即可进行 AI 对话。
 
+[English](./README_EN.md)
+
 ## ✨ 功能特性
 
 - 🧠 **本地推理** — 模型完全运行在设备端，数据不离开手机
