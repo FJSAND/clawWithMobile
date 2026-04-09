@@ -108,6 +108,10 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 
 > 预置到 Bundle 时，模型文件夹名必须与代码中 `bundleFolderName` 对应（如 `gemma-3-4b-4bit`）。
 
+### 关于 Gemma 4
+
+当前项目使用 **mlx-swift-lm 2.x**（稳定版），仅支持 **Gemma 3** 系列。Gemma 4 的支持 PR（[#180](https://github.com/ml-explore/mlx-swift-lm/pull/180)、[#187](https://github.com/ml-explore/mlx-swift-lm/pull/187)）尚未合并到 mlx-swift-lm 主分支。待 mlx-swift-lm 升级到 **3.x** 并合并 Gemma 4 支持后，本项目将跟进适配。
+
 ## 🔧 功能使用
 
 ### 技能系统
