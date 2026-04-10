@@ -49,7 +49,13 @@ Xcode → Target `clawWithMobile` → **Signing & Capabilities**:
 
 **Signing & Capabilities** → **+ Capability** → search **Increased Memory Limit** → add it.
 
-> This allows the app to use more memory (~6GB), making multi-turn conversations much more stable.
+Then also add **Increased Debugging Memory Limit**:
+
+**Signing & Capabilities** → **+ Capability** → search **Increased Debugging Memory Limit** → add it.
+
+> **Increased Memory Limit** allows the app to use more memory (~6GB) at runtime, making multi-turn conversations much more stable.
+>
+> **Increased Debugging Memory Limit** raises the memory ceiling during Xcode debugging sessions, preventing crashes that only happen when attached to the debugger.
 
 ### 5. Build & Run
 

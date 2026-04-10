@@ -2,16 +2,17 @@
 //  ContentView.swift
 //  AIWithMobile
 //
-//  Created by zhyt on 2026/4/7.
+//  Tab-based navigation following "Digital Obsidian" design system
 //
 
 import SwiftUI
 
-/// 页面状态
-enum AppPage {
-    case modelPicker
-    case conversationList
-    case chat
+/// 底部 Tab 枚举
+enum AppTab: Int {
+    case chat = 0
+    case models = 1
+    case skills = 2
+    case profile = 3
 }
 
 struct ContentView: View {
@@ -20,118 +21,142 @@ struct ContentView: View {
     @StateObject private var skillStore = SkillStore()
     @ObservedObject private var personaSettings = PersonaSettings.shared
     @ObservedObject private var memoryStore = MemoryStore.shared
-    @State private var page: AppPage = .modelPicker
+    @ObservedObject private var lang = LanguageManager.shared
+    @ObservedObject private var themeManager = ThemeManager.shared
+    @State private var selectedTab: AppTab = .models
     @State private var chatVM: ChatViewModel?
-    @State private var showSkillPicker = false
-    @State private var showSettings = false
+    @State private var showChat = false
 
     var body: some View {
-        NavigationStack {
-            switch page {
-            case .modelPicker:
-                ModelPickerView(llmService: llmService) {
-                    // 应用已激活的技能摘要（仅 name+description，不含完整指令）
-                    llmService.updateInstructions(skillStore.skillSummaryForSystemPrompt)
-                    page = .conversationList
-                }
-
-            case .conversationList:
-                ConversationListView(store: store, llmService: llmService) { conv in
-                    llmService.resetChat()
-                    chatVM = ChatViewModel(llmService: llmService, store: store, skillStore: skillStore, conversation: conv)
-                    page = .chat
-                }
-                .navigationTitle("对话列表")
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        HStack(spacing: 12) {
-                            Button {
-                                page = .modelPicker
-                            } label: {
-                                Image(systemName: "cpu")
-                            }
-                            Button {
-                                showSettings = true
-                            } label: {
-                                Image(systemName: "gearshape")
+        ZStack(alignment: .bottom) {
+            // Tab content
+            Group {
+                switch selectedTab {
+                case .chat:
+                    NavigationStack {
+                        if showChat, let vm = chatVM {
+                            ChatView(viewModel: vm)
+                                .navigationBarBackButtonHidden(true)
+                                .toolbar {
+                                    ToolbarItem(placement: .topBarLeading) {
+                                        Button {
+                                            showChat = false
+                                            chatVM = nil
+                                        } label: {
+                                            HStack(spacing: 4) {
+                                                Image(systemName: "chevron.left")
+                                                    .foregroundStyle(DS.onSurfaceVariant)
+                                            }
+                                        }
+                                    }
+                                    ToolbarItem(placement: .principal) {
+                                        VStack(spacing: 2) {
+                                            Text(vm.conversation.title)
+                                                .font(.system(size: 16, weight: .bold))
+                                                .foregroundStyle(DS.onSurface)
+                                            if llmService.modelState == .ready {
+                                                HStack(spacing: 4) {
+                                                    Circle().fill(DS.secondary).frame(width: 5, height: 5)
+                                                    Text(llmService.selectedModel.displayName)
+                                                        .font(.system(size: 9, weight: .medium))
+                                                        .foregroundStyle(DS.secondary)
+                                                        .textCase(.uppercase)
+                                                        .tracking(1)
+                                                }
+                                            }
+                                        }
+                                    }
+                                    ToolbarItem(placement: .topBarTrailing) {
+                                        Menu {
+                                            Button(L10n.clearChat, systemImage: "trash") { vm.clearChat() }
+                                            Button(L10n.newChat, systemImage: "square.and.pencil") {
+                                                llmService.resetChat()
+                                                let conv = store.createConversation()
+                                                chatVM = ChatViewModel(llmService: llmService, store: store, skillStore: skillStore, conversation: conv)
+                                            }
+                                        } label: {
+                                            Image(systemName: "ellipsis")
+                                                .foregroundStyle(DS.onSurfaceVariant)
+                                        }
+                                    }
+                                }
+                                .toolbarBackground(DS.surface.opacity(0.6), for: .navigationBar)
+                                .toolbarBackground(.visible, for: .navigationBar)
+                        } else {
+                            ConversationListView(store: store, llmService: llmService) { conv in
+                                llmService.resetChat()
+                                chatVM = ChatViewModel(llmService: llmService, store: store, skillStore: skillStore, conversation: conv)
+                                showChat = true
                             }
                         }
                     }
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            showSkillPicker = true
-                        } label: {
-                            HStack(spacing: 4) {
-                                Image(systemName: "sparkles")
-                                if !skillStore.activeSkillIDs.isEmpty {
-                                    Text("\(skillStore.activeSkillIDs.count)")
-                                        .font(.caption2)
-                                        .fontWeight(.bold)
-                                        .padding(.horizontal, 5)
-                                        .padding(.vertical, 1)
-                                        .background(.blue)
-                                        .foregroundStyle(.white)
-                                        .clipShape(Capsule())
-                                }
-                            }
+                case .models:
+                    NavigationStack {
+                        ModelPickerView(llmService: llmService) {
+                            llmService.updateInstructions(skillStore.skillSummaryForSystemPrompt)
+                            selectedTab = .chat
                         }
                     }
-                }
-
-            case .chat:
-                if let vm = chatVM {
-                    ChatView(viewModel: vm)
-                        .toolbar {
-                            ToolbarItem(placement: .topBarLeading) {
-                                Button {
-                                    page = .conversationList
-                                    chatVM = nil
-                                } label: {
-                                    HStack(spacing: 4) {
-                                        Image(systemName: "chevron.left")
-                                        Text("对话列表")
-                                            .font(.body)
-                                    }
-                                }
-                            }
-                            ToolbarItem(placement: .topBarTrailing) {
-                                Menu {
-                                    Button("技能管理", systemImage: "sparkles") {
-                                        showSkillPicker = true
-                                    }
-                                    Button("设置", systemImage: "gearshape") {
-                                        showSettings = true
-                                    }
-                                    Divider()
-                                    Button("清空当前对话", systemImage: "trash") {
-                                        vm.clearChat()
-                                    }
-                                    Button("新建对话", systemImage: "square.and.pencil") {
-                                        llmService.resetChat()
-                                        let conv = store.createConversation()
-                                        chatVM = ChatViewModel(llmService: llmService, store: store, skillStore: skillStore, conversation: conv)
-                                    }
-                                } label: {
-                                    Image(systemName: "ellipsis.circle")
-                                }
-                            }
-                        }
+                case .skills:
+                    NavigationStack {
+                        SkillPickerView(skillStore: skillStore, llmService: llmService)
+                    }
+                case .profile:
+                    NavigationStack {
+                        SettingsView(persona: personaSettings, memory: memoryStore)
+                    }
                 }
             }
+            .padding(.bottom, showChat ? 0 : 72)
+
+            // Bottom Tab Bar (hidden during chat)
+            if !showChat {
+                bottomTabBar
+            }
         }
-        .sheet(isPresented: $showSkillPicker) {
-            SkillPickerView(skillStore: skillStore, llmService: llmService)
-        }
-        .sheet(isPresented: $showSettings, onDismiss: {
-            // 设置关闭后重建 system prompt（persona/memory 可能变了）
-            llmService.updateInstructions(skillStore.skillSummaryForSystemPrompt)
-        }) {
-            SettingsView(persona: personaSettings, memory: memoryStore)
-        }
+        .background(DS.surface)
+        .preferredColorScheme(themeManager.current.colorScheme)
         .onChange(of: skillStore.activeSkillIDs) { _, _ in
-            // 技能变更时，更新摘要到 system prompt（不含完整指令）
             llmService.updateInstructions(skillStore.skillSummaryForSystemPrompt)
         }
+    }
+
+    // MARK: - Bottom Tab Bar
+
+    private var bottomTabBar: some View {
+        HStack(spacing: 0) {
+            tabItem(icon: "cpu", label: L10n.tabModels, tab: .models)
+            tabItem(icon: "bubble.left.fill", label: L10n.tabChat, tab: .chat)
+            tabItem(icon: "puzzlepiece.extension", label: L10n.tabSkills, tab: .skills)
+            tabItem(icon: "person.fill", label: L10n.tabProfile, tab: .profile)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 30)
+        .padding(.bottom, 14)
+    }
+
+    private func tabItem(icon: String, label: String, tab: AppTab) -> some View {
+        Button {
+            selectedTab = tab
+        } label: {
+            VStack(spacing: 3) {
+                Image(systemName: icon)
+                    .font(.system(size: 18))
+                Text(label)
+                    .font(.system(size: 10, weight: .medium))
+                    .tracking(0.5)
+            }
+            .foregroundStyle(selectedTab == tab ? DS.primary : DS.onSurfaceVariant)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+            .background(
+                selectedTab == tab
+                    ? RoundedRectangle(cornerRadius: DS.radiusMD)
+                        .fill(DS.surfaceContainerHighest)
+                    : nil
+            )
+        }
+        .buttonStyle(.plain)
     }
 }
 

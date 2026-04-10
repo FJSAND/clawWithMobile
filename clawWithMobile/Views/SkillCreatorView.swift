@@ -12,6 +12,7 @@ struct SkillCreatorView: View {
     @ObservedObject var skillStore: SkillStore
     let llmService: LLMService
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var lang = LanguageManager.shared
 
     // MARK: - 流程状态
 
@@ -39,10 +40,9 @@ struct SkillCreatorView: View {
             VStack(spacing: 0) {
                 // 进度条
                 stepIndicator
-                    .padding(.horizontal)
-                    .padding(.top, 8)
-
-                Divider().padding(.top, 8)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
+                    .padding(.bottom, 16)
 
                 // 内容区
                 ScrollViewReader { proxy in
@@ -55,19 +55,28 @@ struct SkillCreatorView: View {
                             case .preview:   previewView
                             }
                         }
-                        .padding()
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 24)
                         .id("bottom")
+                    }
+                    .onTapGesture {
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                     }
                     .onChange(of: chatMessages.count) { _ in
                         withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
                     }
                 }
             }
-            .navigationTitle("创建技能")
+            .background(DS.surface)
+            .navigationTitle(L10n.createSkill)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(DS.surfaceContainer, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(ThemeManager.shared.current.colorScheme, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("取消") { dismiss() }
+                    Button(L10n.cancel) { dismiss() }
+                        .foregroundStyle(DS.onSurfaceVariant)
                 }
             }
         }
@@ -78,13 +87,14 @@ struct SkillCreatorView: View {
     private var stepIndicator: some View {
         HStack(spacing: 4) {
             ForEach(Step.allCases, id: \.rawValue) { s in
-                VStack(spacing: 4) {
-                    Circle()
-                        .fill(s.rawValue <= step.rawValue ? Color.blue : Color(.systemGray4))
-                        .frame(width: 8, height: 8)
-                    Text(s.label)
-                        .font(.caption2)
-                        .foregroundStyle(s.rawValue <= step.rawValue ? .primary : .secondary)
+                let isActive = s.rawValue <= step.rawValue
+                VStack(spacing: 6) {
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(isActive ? DS.primary : DS.surfaceContainerHigh)
+                        .frame(height: 4)
+                    Text(s.localizedLabel)
+                        .font(.system(size: 10, weight: isActive ? .bold : .medium))
+                        .foregroundStyle(isActive ? DS.primary : DS.onSurfaceVariant)
                 }
                 .frame(maxWidth: .infinity)
             }
@@ -94,49 +104,72 @@ struct SkillCreatorView: View {
     // MARK: - Step 1: 意图描述
 
     private var intentView: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Label("描述你想要的技能", systemImage: "sparkles")
-                .font(.headline)
-            Text("告诉 AI 你想让它扮演什么角色、擅长什么。AI 会通过几个问题帮你完善技能定义。")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 20) {
+            // Header
+            HStack(spacing: 10) {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 20))
+                    .foregroundStyle(DS.primary)
+                Text(L10n.describeSkill)
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(DS.onSurface)
+            }
 
-            TextField("例如：一个擅长 Swift/iOS 开发的助手，遵循 Apple HIG...", text: $userIntent, axis: .vertical)
+            Text(L10n.skillIntentHint)
+                .font(.system(size: 14))
+                .foregroundStyle(DS.onSurfaceVariant)
+                .lineSpacing(3)
+
+            TextField(L10n.skillIntentPlaceholder, text: $userIntent, axis: .vertical)
                 .lineLimit(3...8)
                 .textFieldStyle(.plain)
-                .padding(12)
-                .background(Color(.systemGray6))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .font(.system(size: 15))
+                .foregroundStyle(DS.onSurface)
+                .padding(16)
+                .background(DS.surfaceContainerHighest, in: RoundedRectangle(cornerRadius: DS.radiusLG))
 
             Button {
                 Task { await startInterview() }
             } label: {
-                HStack {
+                HStack(spacing: 8) {
                     if isGenerating {
-                        ProgressView().scaleEffect(0.8)
-                        Text("分析中...")
+                        ProgressView().tint(DS.onPrimaryFixed).scaleEffect(0.8)
+                        Text(L10n.analyzing)
                     } else {
                         Image(systemName: "arrow.right.circle.fill")
-                        Text("下一步：AI 访谈")
+                        Text(L10n.nextStepInterview)
                     }
                 }
+                .font(.system(size: 15, weight: .bold))
+                .foregroundStyle(DS.onPrimaryFixed)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
+                .padding(.vertical, 14)
+                .background(DS.primaryGradient, in: RoundedRectangle(cornerRadius: DS.radiusMD))
+                .shadow(color: DS.primaryGlow, radius: 12, y: 4)
+                .opacity(userIntent.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isGenerating ? 0.5 : 1)
             }
-            .buttonStyle(.borderedProminent)
             .disabled(userIntent.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isGenerating)
         }
+        .padding(.top, 8)
     }
 
     // MARK: - Step 2: AI 访谈
 
     private var interviewView: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("澄清访谈", systemImage: "bubble.left.and.bubble.right")
-                .font(.headline)
-            Text("回答 AI 的问题，帮助完善技能。可以跳过直接生成。")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 16) {
+            // Header
+            HStack(spacing: 10) {
+                Image(systemName: "bubble.left.and.bubble.right")
+                    .font(.system(size: 20))
+                    .foregroundStyle(DS.secondary)
+                Text(L10n.clarifyInterview)
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(DS.onSurface)
+            }
+
+            Text(L10n.interviewHint)
+                .font(.system(size: 13))
+                .foregroundStyle(DS.onSurfaceVariant)
 
             // 对话历史
             ForEach(Array(chatMessages.enumerated()), id: \.offset) { idx, msg in
@@ -144,23 +177,25 @@ struct SkillCreatorView: View {
             }
 
             if let error = errorMessage {
-                Text(error).font(.caption).foregroundStyle(.red)
+                Text(error).font(.system(size: 13)).foregroundStyle(DS.error)
             }
 
             // 回复输入
-            HStack(spacing: 8) {
-                TextField("回答问题...", text: $userReply, axis: .vertical)
+            HStack(spacing: 10) {
+                TextField(L10n.replyPlaceholder, text: $userReply, axis: .vertical)
                     .lineLimit(1...4)
                     .textFieldStyle(.plain)
-                    .padding(10)
-                    .background(Color(.systemGray6))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .font(.system(size: 15))
+                    .foregroundStyle(DS.onSurface)
+                    .padding(12)
+                    .background(DS.surfaceContainerHighest, in: RoundedRectangle(cornerRadius: DS.radiusLG))
 
                 Button {
                     Task { await sendReply() }
                 } label: {
                     Image(systemName: isGenerating ? "hourglass" : "arrow.up.circle.fill")
-                        .font(.title2)
+                        .font(.system(size: 28))
+                        .foregroundStyle(DS.primary)
                 }
                 .disabled(userReply.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isGenerating)
             }
@@ -169,29 +204,36 @@ struct SkillCreatorView: View {
             Button {
                 Task { await generateDraft() }
             } label: {
-                HStack {
+                HStack(spacing: 8) {
                     Image(systemName: "forward.fill")
-                    Text("跳过，直接生成技能")
+                    Text(L10n.skipAndGenerate)
                 }
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(DS.onSurfaceVariant)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 10)
+                .padding(.vertical, 12)
+                .background(DS.surfaceContainerHigh, in: RoundedRectangle(cornerRadius: DS.radiusMD))
+                .ghostBorder(cornerRadius: DS.radiusMD)
             }
-            .buttonStyle(.bordered)
             .disabled(isGenerating)
+            .opacity(isGenerating ? 0.5 : 1)
         }
+        .padding(.top, 8)
     }
 
     // MARK: - Step 3: 生成中
 
     private var draftingView: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 24) {
             ProgressView()
+                .tint(DS.primary)
                 .scaleEffect(1.5)
-            Text("正在生成技能草稿...")
-                .font(.headline)
-            Text("AI 正在根据访谈内容创建技能定义")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+            Text(L10n.generatingDraft)
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(DS.onSurface)
+            Text(L10n.generatingDraftHint)
+                .font(.system(size: 14))
+                .foregroundStyle(DS.onSurfaceVariant)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.top, 60)
@@ -200,37 +242,56 @@ struct SkillCreatorView: View {
     // MARK: - Step 4: 预览编辑
 
     private var previewView: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Label("预览和编辑", systemImage: "doc.text.magnifyingglass")
-                .font(.headline)
+        VStack(alignment: .leading, spacing: 20) {
+            // Header
+            HStack(spacing: 10) {
+                Image(systemName: "doc.text.magnifyingglass")
+                    .font(.system(size: 20))
+                    .foregroundStyle(DS.tertiary)
+                Text(L10n.previewAndEdit)
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(DS.onSurface)
+            }
 
-            VStack(alignment: .leading, spacing: 12) {
-                Text("名称").font(.subheadline).fontWeight(.medium)
-                TextField("技能名称", text: $draftName)
+            VStack(alignment: .leading, spacing: 16) {
+                // Name
+                Text(L10n.skillName)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(DS.onSurfaceVariant)
+                TextField(L10n.skillNamePlaceholder, text: $draftName)
                     .textFieldStyle(.plain)
-                    .padding(10)
-                    .background(Color(.systemGray6))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .font(.system(size: 15))
+                    .foregroundStyle(DS.onSurface)
+                    .padding(12)
+                    .background(DS.surfaceContainerHighest, in: RoundedRectangle(cornerRadius: DS.radiusLG))
 
-                Text("描述").font(.subheadline).fontWeight(.medium)
-                TextField("一句话描述", text: $draftDescription, axis: .vertical)
+                // Description
+                Text(L10n.skillDescription)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(DS.onSurfaceVariant)
+                TextField(L10n.skillDescPlaceholder, text: $draftDescription, axis: .vertical)
                     .lineLimit(1...3)
                     .textFieldStyle(.plain)
-                    .padding(10)
-                    .background(Color(.systemGray6))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .font(.system(size: 15))
+                    .foregroundStyle(DS.onSurface)
+                    .padding(12)
+                    .background(DS.surfaceContainerHighest, in: RoundedRectangle(cornerRadius: DS.radiusLG))
 
-                Text("指令内容").font(.subheadline).fontWeight(.medium)
+                // Instructions
+                Text(L10n.skillInstructions)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(DS.onSurfaceVariant)
                 TextEditor(text: $draftInstructions)
-                    .font(.caption)
+                    .font(.system(size: 14))
+                    .foregroundStyle(DS.onSurface)
+                    .scrollContentBackground(.hidden)
                     .frame(minHeight: 200)
-                    .padding(6)
-                    .background(Color(.systemGray6))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .padding(12)
+                    .background(DS.surfaceContainerHighest, in: RoundedRectangle(cornerRadius: DS.radiusLG))
             }
 
             if let error = errorMessage {
-                Text(error).font(.caption).foregroundStyle(.red)
+                Text(error).font(.system(size: 13)).foregroundStyle(DS.error)
             }
 
             HStack(spacing: 12) {
@@ -238,31 +299,38 @@ struct SkillCreatorView: View {
                 Button {
                     Task { await generateDraft() }
                 } label: {
-                    HStack {
+                    HStack(spacing: 6) {
                         Image(systemName: "arrow.counterclockwise")
-                        Text("重新生成")
+                        Text(L10n.regenerate)
                     }
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(DS.onSurfaceVariant)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
+                    .padding(.vertical, 14)
+                    .background(DS.surfaceContainerHigh, in: RoundedRectangle(cornerRadius: DS.radiusMD))
+                    .ghostBorder(cornerRadius: DS.radiusMD)
                 }
-                .buttonStyle(.bordered)
 
                 // 保存
                 Button {
                     saveSkill()
                 } label: {
-                    HStack {
+                    HStack(spacing: 6) {
                         Image(systemName: "checkmark.circle.fill")
-                        Text("保存技能")
+                        Text(L10n.saveSkill)
                     }
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(DS.onPrimaryFixed)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
+                    .padding(.vertical, 14)
+                    .background(DS.primaryGradient, in: RoundedRectangle(cornerRadius: DS.radiusMD))
+                    .shadow(color: DS.primaryGlow, radius: 12, y: 4)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.green)
                 .disabled(draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .opacity(draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.5 : 1)
             }
         }
+        .padding(.top, 8)
     }
 
     // MARK: - 聊天气泡
@@ -271,14 +339,17 @@ struct SkillCreatorView: View {
         HStack(alignment: .top, spacing: 8) {
             if role == "user" { Spacer(minLength: 40) }
             VStack(alignment: role == "user" ? .trailing : .leading, spacing: 4) {
-                Text(role == "user" ? "你" : "AI")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                Text(role == "user" ? L10n.you : "AI")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(DS.onSurfaceVariant)
                 Text(text)
-                    .font(.subheadline)
-                    .padding(10)
-                    .background(role == "user" ? Color.blue.opacity(0.12) : Color(.systemGray6))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(DS.onSurface)
+                    .padding(12)
+                    .background(
+                        role == "user" ? DS.primary.opacity(0.12) : DS.surfaceContainerHigh,
+                        in: RoundedRectangle(cornerRadius: DS.radiusLG)
+                    )
             }
             if role == "assistant" { Spacer(minLength: 40) }
         }
@@ -377,7 +448,7 @@ struct SkillCreatorView: View {
             draftInstructions = parsed.2
             withAnimation { step = .preview }
         } else {
-            errorMessage = "生成失败，请重试"
+            errorMessage = L10n.generateFailed
             withAnimation { step = .interview }
         }
     }
@@ -436,6 +507,15 @@ extension SkillCreatorView.Step {
         case .interview: return "访谈"
         case .draft:     return "生成"
         case .preview:   return "保存"
+        }
+    }
+
+    var localizedLabel: String {
+        switch self {
+        case .intent:    return L10n.stepDescribe
+        case .interview: return L10n.stepInterview
+        case .draft:     return L10n.stepGenerate
+        case .preview:   return L10n.stepSave
         }
     }
 }

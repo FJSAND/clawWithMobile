@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#63054a",
+                        "inverse-on-surface": "#4d556b",
+                        "secondary-fixed": "#a4d8ff",
+                        "surface-container-lowest": "#000000",
+                        "primary-container": "#b28cff",
+                        "error-dim": "#d73357",
+                        "primary-fixed": "#b28cff",
+                        "background": "#060e20",
+                        "tertiary-dim": "#ef81c4",
+                        "surface-container": "#0f1930",
+                        "primary": "#bd9dff",
+                        "on-secondary-fixed": "#003853",
+                        "on-primary-fixed": "#000000",
+                        "error-container": "#a70138",
+                        "surface-container-low": "#091328",
+                        "on-tertiary": "#701455",
+                        "on-primary-container": "#2e006c",
+                        "surface-dim": "#060e20",
+                        "outline": "#6d758c",
+                        "surface-container-high": "#141f38",
+                        "outline-variant": "#40485d",
+                        "on-tertiary-fixed": "#3b002b",
+                        "secondary-dim": "#17a8ec",
+                        "on-primary": "#3c0089",
+                        "surface-tint": "#bd9dff",
+                        "on-secondary-fixed-variant": "#00567c",
+                        "tertiary-container": "#ff8ed2",
+                        "surface-variant": "#192540",
+                        "on-surface-variant": "#a3aac4",
+                        "secondary-container": "#006591",
+                        "surface": "#060e20",
+                        "on-background": "#dee5ff",
+                        "on-secondary-container": "#f3f8ff",
+                        "primary-fixed-dim": "#a67aff",
+                        "tertiary-fixed": "#ff8ed2",
+                        "inverse-surface": "#faf8ff",
+                        "secondary-fixed-dim": "#81ccff",
+                        "inverse-primary": "#742fe5",
+                        "on-tertiary-fixed-variant": "#6e1354",
+                        "tertiary-fixed-dim": "#ef81c4",
+                        "primary-dim": "#8a4cfc",
+                        "on-primary-fixed-variant": "#390083",
+                        "secondary": "#34b5fa",
+                        "error": "#ff6e84",
+                        "on-error-container": "#ffb2b9",
+                        "surface-container-highest": "#192540",
+                        "on-secondary": "#003047",
+                        "on-surface": "#dee5ff",
+                        "on-error": "#490013",
+                        "tertiary": "#ffa5d9",
+                        "surface-bright": "#1f2b49"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(25, 37, 64, 0.4);
+            backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#060e20]/60 backdrop-blur-xl shadow-[0_20px_40px_rgba(189,157,255,0.08)]">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-5xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#bd9dff]" data-icon="blur_on">blur_on</span>
+<h1 class="font-headline font-bold text-lg tracking-tight text-[#dee5ff]">Intelligence</h1>
+</div>
+<button class="active:scale-95 transition-transform duration-200 hover:opacity-80">
+<span class="material-symbols-outlined text-[#a3aac4]" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-5xl mx-auto">
+<!-- Hero Context -->
+<section class="mb-12">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full border border-outline-variant/15 mb-6">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="text-xs font-label font-medium text-secondary tracking-wide">SYSTEM READY</span>
+</div>
+<h2 class="font-headline text-4xl font-extrabold mb-4 leading-tight tracking-tight max-w-2xl">
+                Choose Your <span class="bg-gradient-to-tr from-primary to-secondary bg-clip-text text-transparent">Digital Obsidian</span>
+</h2>
+<p class="text-on-surface-variant max-w-xl text-lg leading-relaxed">
+                Download and configure LLMs to run entirely on your hardware. Zero data leaks, zero latency, total privacy.
+            </p>
+</section>
+<!-- Connectivity Toggle -->
+<div class="mb-10 flex items-center justify-between p-6 bg-surface-container-low rounded-[24px] border border-outline-variant/10">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 flex items-center justify-center rounded-2xl bg-secondary/10">
+<span class="material-symbols-outlined text-secondary" data-icon="wifi_off">wifi_off</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-on-surface">Local Mode</h3>
+<p class="text-sm text-on-surface-variant">Sever all external connections</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-14 h-8 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-1 after:start-1 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Model Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Active Model Card -->
+<div class="glass-card p-6 rounded-[24px] border border-primary/20 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="px-2 py-1 bg-primary/20 text-primary text-[10px] font-bold rounded-lg tracking-widest uppercase">Active</span>
+</div>
+<div class="flex items-start gap-4 mb-6">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="abstract iridescent 3d crystalline structure representing neural pathways with soft purple glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5-Qqn6VMTkJpNu_g5zOqC_r68Ox85iefHY2SriLRZy99K3aVk7AysIlqQm9QSYAdXH_FyEyIFE1QHpzZ6FoHsMfUXJ08z5kmYUk_XY1Q8WH4kwa7KFkDNMMEYC9j2uyDGOQ2KWDSRqofjpUmjE_H4P1bIJD2S3plU0r73PT7y3WnYRi0t3WJAhe4Vu9P4ul_vagq24jMHRc2RDzmI6gOFm9EMBYsSVeQx4a2jpQEW3yTJByYBGA45iJHE7yfdTOapMkTbITqnrrQ"/>
+</div>
+<div>
+<h4 class="text-xl font-headline font-extrabold text-on-surface">Llama 3</h4>
+<p class="text-sm text-secondary font-medium tracking-tight">8B Parameters • Meta AI</p>
+</div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-end">
+<span class="text-xs text-on-surface-variant uppercase font-bold tracking-tighter">System Load</span>
+<span class="text-sm font-label text-on-surface">Light</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary w-1/3"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low/50 p-3 rounded-xl border border-outline-variant/5">
+<span class="block text-[10px] text-on-surface-variant font-bold uppercase mb-1">Disk Space</span>
+<span class="text-sm font-semibold">4.7 GB</span>
+</div>
+<div class="bg-surface-container-low/50 p-3 rounded-xl border border-outline-variant/5">
+<span class="block text-[10px] text-on-surface-variant font-bold uppercase mb-1">Speed</span>
+<span class="text-sm font-semibold">42 t/s</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed font-bold rounded-2xl shadow-[0_0_20px_rgba(189,157,255,0.2)] active:scale-95 transition-transform">
+                    Configure Parameters
+                </button>
+</div>
+<!-- Downloadable Model Card -->
+<div class="glass-card p-6 rounded-[24px] border border-outline-variant/10 relative group">
+<div class="flex items-start gap-4 mb-6">
+<div class="w-16 h-16 rounded-2xl overflow-hidden opacity-80 group-hover:opacity-100 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="geometric minimal sculpture with blue and teal gradients on a deep navy background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApcUG8airRtG6uzzviL1Fme5BIIvyacwmOkWbXba3LwNtqaizYC9gJjpj5KiWIrPFnvXj2_8IfBWLSarh1VP8lw2T-r0mnvnpRnkPYicXOVCkgmFN78FIA6HerECFY1n4coG156OFc3uHqwSvLdvak67s-Kr4lSZM-4BJ13dticlDImpbJMZOHnbFb87TTKuX-31NMZvdNh-LnivA26tC-VE9TE6PmaUgW4yQDVx_wpUmjL2CJpzey6UGInOISIrrTMEd7RRIWTlQ"/>
+</div>
+<div>
+<h4 class="text-xl font-headline font-extrabold text-on-surface">Mistral</h4>
+<p class="text-sm text-on-surface-variant font-medium tracking-tight">7B v0.2 • Mistral AI</p>
+</div>
+</div>
+<div class="space-y-4 mb-6">
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                        Optimized for reasoning and context retention. Excellent for code generation and logic tasks.
+                    </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container/50 p-3 rounded-xl">
+<span class="block text-[10px] text-on-surface-variant font-bold uppercase mb-1">Disk Required</span>
+<span class="text-sm font-semibold">4.1 GB</span>
+</div>
+<div class="bg-surface-container/50 p-3 rounded-xl">
+<span class="block text-[10px] text-on-surface-variant font-bold uppercase mb-1">Quantization</span>
+<span class="text-sm font-semibold text-secondary">Q4_K_M</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-surface-container-high border border-outline-variant/20 text-on-surface font-bold rounded-2xl hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+                    Download Model
+                </button>
+</div>
+<!-- Gemma Card -->
+<div class="glass-card p-6 rounded-[24px] border border-outline-variant/10 relative group">
+<div class="flex items-start gap-4 mb-6">
+<div class="w-16 h-16 rounded-2xl overflow-hidden opacity-80">
+<img class="w-full h-full object-cover" data-alt="glowing orange and violet orb in space, cinematic lighting, macro abstract" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIv90marHTa91JrjMLG_pA-XFJxVnvCTl5M8SiLmlUkFKqnsQ6qlBSApklHEiyYyCWhEIrIM7BidSKLTHpHhlEH7qqZ8_zltBr4MLtKl72740XY8PC-HcaLArcRaPYKMkr83bWo4ctUz2eJH9U7__6Qwhr2lW-0ugUXB_TpYKbUvsYRIcR8UZp1wjJz2SjLn-CmUgfZn9R_ojt3OY4YbP4iFK-Vf6gIWyz7WAwKhWjG49KG_tr6guOPzcFgJ-ohl7kth2X9umrV58"/>
+</div>
+<div>
+<h4 class="text-xl font-headline font-extrabold text-on-surface">Gemma</h4>
+<p class="text-sm text-on-surface-variant font-medium tracking-tight">2B Instruct • Google</p>
+</div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="bolt">bolt</span>
+<span class="text-xs font-bold tracking-widest uppercase">Ultra Lightweight</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container/50 p-3 rounded-xl">
+<span class="block text-[10px] text-on-surface-variant font-bold uppercase mb-1">RAM Needed</span>
+<span class="text-sm font-semibold">~1.6 GB</span>
+</div>
+<div class="bg-surface-container/50 p-3 rounded-xl">
+<span class="block text-[10px] text-on-surface-variant font-bold uppercase mb-1">Safety Score</span>
+<span class="text-sm font-semibold text-primary">High</span>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-surface-container-high border border-outline-variant/20 text-on-surface font-bold rounded-2xl hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+                    Download Model
+                </button>
+</div>
+<!-- Custom Model Import -->
+<div class="p-6 rounded-[24px] border-2 border-dashed border-outline-variant/20 flex flex-col items-center justify-center text-center gap-4 hover:border-primary/40 transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="add">add</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface">Import GGUF</h4>
+<p class="text-xs text-on-surface-variant px-4">Side-load your own quantized models from local storage</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 rounded-t-[24px] bg-[#060e20]/80 backdrop-blur-2xl shadow-[0_-10px_30px_rgba(6,14,32,0.5)]">
+<div class="w-full flex justify-around items-center px-4 pb-6 pt-3">
+<div class="flex flex-col items-center justify-center text-[#a3aac4] px-4 py-1.5 hover:text-[#dee5ff] transition-colors cursor-pointer active:scale-90 duration-300">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#bd9dff] bg-[#192540] rounded-2xl px-4 py-1.5 shadow-[0_0_15px_rgba(189,157,255,0.15)] cursor-pointer active:scale-90 duration-300">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Models</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a3aac4] px-4 py-1.5 hover:text-[#dee5ff] transition-colors cursor-pointer active:scale-90 duration-300">
+<span class="material-symbols-outlined" data-icon="extension">extension</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Skills</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a3aac4] px-4 py-1.5 hover:text-[#dee5ff] transition-colors cursor-pointer active:scale-90 duration-300">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Profile</span>
+</div>
+</div>
+</nav>
+</body></html>

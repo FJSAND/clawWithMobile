@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#63054a",
+                    "inverse-on-surface": "#4d556b",
+                    "secondary-fixed": "#a4d8ff",
+                    "surface-container-lowest": "#000000",
+                    "primary-container": "#b28cff",
+                    "error-dim": "#d73357",
+                    "primary-fixed": "#b28cff",
+                    "background": "#060e20",
+                    "tertiary-dim": "#ef81c4",
+                    "surface-container": "#0f1930",
+                    "primary": "#bd9dff",
+                    "on-secondary-fixed": "#003853",
+                    "on-primary-fixed": "#000000",
+                    "error-container": "#a70138",
+                    "surface-container-low": "#091328",
+                    "on-tertiary": "#701455",
+                    "on-primary-container": "#2e006c",
+                    "surface-dim": "#060e20",
+                    "outline": "#6d758c",
+                    "surface-container-high": "#141f38",
+                    "outline-variant": "#40485d",
+                    "on-tertiary-fixed": "#3b002b",
+                    "secondary-dim": "#17a8ec",
+                    "on-primary": "#3c0089",
+                    "surface-tint": "#bd9dff",
+                    "on-secondary-fixed-variant": "#00567c",
+                    "tertiary-container": "#ff8ed2",
+                    "surface-variant": "#192540",
+                    "on-surface-variant": "#a3aac4",
+                    "secondary-container": "#006591",
+                    "surface": "#060e20",
+                    "on-background": "#dee5ff",
+                    "on-secondary-container": "#f3f8ff",
+                    "primary-fixed-dim": "#a67aff",
+                    "tertiary-fixed": "#ff8ed2",
+                    "inverse-surface": "#faf8ff",
+                    "secondary-fixed-dim": "#81ccff",
+                    "inverse-primary": "#742fe5",
+                    "on-tertiary-fixed-variant": "#6e1354",
+                    "tertiary-fixed-dim": "#ef81c4",
+                    "primary-dim": "#8a4cfc",
+                    "on-primary-fixed-variant": "#390083",
+                    "secondary": "#34b5fa",
+                    "error": "#ff6e84",
+                    "on-error-container": "#ffb2b9",
+                    "surface-container-highest": "#192540",
+                    "on-secondary": "#003047",
+                    "on-surface": "#dee5ff",
+                    "on-error": "#490013",
+                    "tertiary": "#ffa5d9",
+                    "surface-bright": "#1f2b49"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(9, 19, 40, 0.6);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#060e20]/60 backdrop-blur-xl shadow-[0_20px_40px_rgba(189,157,255,0.08)]">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#bd9dff]" data-icon="blur_on">blur_on</span>
+<h1 class="font-headline font-bold text-lg tracking-tight text-[#bd9dff]">Intelligence</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[#a3aac4]" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto min-h-screen">
+<!-- Hero & Action Section -->
+<section class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div class="max-w-2xl">
+<h2 class="font-headline text-4xl font-extrabold tracking-tight mb-4 bg-gradient-to-tr from-[#bd9dff] to-[#34b5fa] bg-clip-text text-transparent">
+                    Neural Capabilities
+                </h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                    Configure how your local intelligence interacts with the world. Enable modular tools or craft proprietary logic chains.
+                </p>
+</div>
+<button class="flex items-center gap-2 bg-gradient-to-tr from-primary to-primary-dim text-on-primary-fixed px-8 py-4 rounded-xl font-bold shadow-[0_10px_25px_rgba(189,157,255,0.25)] hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined font-bold" data-icon="add_circle">add_circle</span>
+                Create Custom Skill
+            </button>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Skills List: Left Column -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<h3 class="font-headline font-bold text-sm uppercase tracking-widest text-on-surface-variant mb-2">Built-in Modules</h3>
+<!-- Skill Card: Web Search (Active) -->
+<div class="bg-surface-container-high p-5 rounded-xl border border-primary/20 flex items-center justify-between group cursor-pointer hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="language">language</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Web Search</p>
+<p class="text-xs text-on-surface-variant">Real-time indexing &amp; retrieval</p>
+</div>
+</div>
+<div class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary cursor-pointer">
+<span class="inline-block h-4 w-4 translate-x-6 transform rounded-full bg-on-primary-fixed transition duration-200"></span>
+</div>
+</div>
+<!-- Skill Card: Image Gen -->
+<div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/10 flex items-center justify-between group cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="image">image</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Image Gen</p>
+<p class="text-xs text-on-surface-variant">Latent diffusion synthesis</p>
+</div>
+</div>
+<div class="relative inline-flex h-6 w-11 items-center rounded-full bg-surface-container-highest cursor-pointer">
+<span class="inline-block h-4 w-4 translate-x-1 transform rounded-full bg-outline transition duration-200"></span>
+</div>
+</div>
+<!-- Skill Card: Calculator -->
+<div class="bg-surface-container-low p-5 rounded-xl border border-outline-variant/10 flex items-center justify-between group cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="calculate">calculate</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Calculator</p>
+<p class="text-xs text-on-surface-variant">Deterministic math execution</p>
+</div>
+</div>
+<div class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary cursor-pointer">
+<span class="inline-block h-4 w-4 translate-x-6 transform rounded-full bg-on-primary-fixed transition duration-200"></span>
+</div>
+</div>
+</div>
+<!-- Detail View: Right Column (Bento Card) -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container p-8 rounded-xl min-h-[500px] flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]" data-icon="language">language</span>
+</div>
+<div class="mb-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest mb-4">
+                            System Module
+                        </div>
+<h3 class="font-headline text-3xl font-bold mb-2">Web Search</h3>
+<p class="text-on-surface-variant">Augment local knowledge with verified real-time data from global networks.</p>
+</div>
+<div class="space-y-6 flex-grow">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Prompt Instructions</label>
+<div class="bg-surface-container-highest p-6 rounded-xl border border-outline-variant/20 font-mono text-sm leading-relaxed text-[#dee5ff]">
+                                When a user asks for current events or facts outside of your training data:
+                                <br/><br/>
+                                1. Formulate a search query based on user intent.<br/>
+                                2. Call the <span class="text-secondary">web_search_api</span> tool.<br/>
+                                3. Synthesize the top 3 results into a concise answer.<br/>
+                                4. Always cite sources using [Title](URL) format.
+                            </div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary text-sm mb-2" data-icon="bolt">bolt</span>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Latency</p>
+<p class="font-headline font-bold text-lg">~1.2s</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-sm mb-2" data-icon="database">database</span>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Source Count</p>
+<p class="font-headline font-bold text-lg">8 Active</p>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/20 flex justify-end gap-4">
+<button class="px-6 py-2.5 rounded-xl text-on-surface-variant font-semibold hover:bg-surface-variant transition-colors">Reset to Default</button>
+<button class="px-6 py-2.5 rounded-xl bg-surface-container-highest text-on-surface font-semibold border border-outline-variant hover:border-primary transition-all">Edit Instructions</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-[#060e20]/80 backdrop-blur-2xl rounded-t-[24px] shadow-[0_-10px_30px_rgba(6,14,32,0.5)]">
+<div class="flex justify-around items-center px-4 pb-6 pt-3">
+<div class="flex flex-col items-center justify-center text-[#a3aac4] px-4 py-1.5 hover:text-[#dee5ff] transition-colors cursor-pointer active:scale-90 duration-300">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a3aac4] px-4 py-1.5 hover:text-[#dee5ff] transition-colors cursor-pointer active:scale-90 duration-300">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Models</span>
+</div>
+<!-- ACTIVE TAB: Skills -->
+<div class="flex flex-col items-center justify-center text-[#bd9dff] bg-[#192540] rounded-2xl px-4 py-1.5 shadow-[0_0_15px_rgba(189,157,255,0.15)] active:scale-90 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined" data-icon="extension">extension</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Skills</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a3aac4] px-4 py-1.5 hover:text-[#dee5ff] transition-colors cursor-pointer active:scale-90 duration-300">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Profile</span>
+</div>
+</div>
+</nav>
+<!-- Visual Atmosphere Elements -->
+<div class="fixed top-0 left-0 w-full h-screen pointer-events-none z-[-1] overflow-hidden">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/5 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary/5 blur-[100px] rounded-full"></div>
+</div>
+</body></html>

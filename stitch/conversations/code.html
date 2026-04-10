@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#63054a",
+                    "inverse-on-surface": "#4d556b",
+                    "secondary-fixed": "#a4d8ff",
+                    "surface-container-lowest": "#000000",
+                    "primary-container": "#b28cff",
+                    "error-dim": "#d73357",
+                    "primary-fixed": "#b28cff",
+                    "background": "#060e20",
+                    "tertiary-dim": "#ef81c4",
+                    "surface-container": "#0f1930",
+                    "primary": "#bd9dff",
+                    "on-secondary-fixed": "#003853",
+                    "on-primary-fixed": "#000000",
+                    "error-container": "#a70138",
+                    "surface-container-low": "#091328",
+                    "on-tertiary": "#701455",
+                    "on-primary-container": "#2e006c",
+                    "surface-dim": "#060e20",
+                    "outline": "#6d758c",
+                    "surface-container-high": "#141f38",
+                    "outline-variant": "#40485d",
+                    "on-tertiary-fixed": "#3b002b",
+                    "secondary-dim": "#17a8ec",
+                    "on-primary": "#3c0089",
+                    "surface-tint": "#bd9dff",
+                    "on-secondary-fixed-variant": "#00567c",
+                    "tertiary-container": "#ff8ed2",
+                    "surface-variant": "#192540",
+                    "on-surface-variant": "#a3aac4",
+                    "secondary-container": "#006591",
+                    "surface": "#060e20",
+                    "on-background": "#dee5ff",
+                    "on-secondary-container": "#f3f8ff",
+                    "primary-fixed-dim": "#a67aff",
+                    "tertiary-fixed": "#ff8ed2",
+                    "inverse-surface": "#faf8ff",
+                    "secondary-fixed-dim": "#81ccff",
+                    "inverse-primary": "#742fe5",
+                    "on-tertiary-fixed-variant": "#6e1354",
+                    "tertiary-fixed-dim": "#ef81c4",
+                    "primary-dim": "#8a4cfc",
+                    "on-primary-fixed-variant": "#390083",
+                    "secondary": "#34b5fa",
+                    "error": "#ff6e84",
+                    "on-error-container": "#ffb2b9",
+                    "surface-container-highest": "#192540",
+                    "on-secondary": "#003047",
+                    "on-surface": "#dee5ff",
+                    "on-error": "#490013",
+                    "tertiary": "#ffa5d9",
+                    "surface-bright": "#1f2b49"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #060e20; }
+        .glass-panel {
+            background: rgba(9, 19, 40, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface antialiased">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-[#060e20]/60 backdrop-blur-xl shadow-[0_20px_40px_rgba(189,157,255,0.08)]">
+<div class="flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#bd9dff]" data-icon="blur_on">blur_on</span>
+<h1 class="font-headline font-bold text-lg tracking-tight text-[#dee5ff]">Intelligence</h1>
+</div>
+<button class="active:scale-95 transition-transform duration-200 hover:opacity-80">
+<span class="material-symbols-outlined text-[#bd9dff]" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-32 px-4 md:px-6 max-w-4xl mx-auto min-h-screen">
+<!-- Search & Filter Section -->
+<section class="mb-8 space-y-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant text-xl" data-icon="search">search</span>
+</div>
+<input class="w-full h-14 pl-12 pr-4 bg-surface-container-highest border-none rounded-2xl text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-secondary/40 transition-all outline-none" placeholder="Search conversations..." type="text"/>
+</div>
+<!-- Horizontal Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary-fixed font-semibold text-sm whitespace-nowrap">All Chats</button>
+<button class="px-5 py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors font-medium text-sm whitespace-nowrap">Pinned</button>
+<button class="px-5 py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors font-medium text-sm whitespace-nowrap">Work</button>
+<button class="px-5 py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors font-medium text-sm whitespace-nowrap">Creative</button>
+</div>
+</section>
+<!-- Chat List - Bento Pattern -->
+<section class="space-y-3">
+<!-- Featured / Pinned Item -->
+<div class="p-5 rounded-3xl bg-gradient-to-br from-surface-container to-surface-container-low border border-outline-variant/10 shadow-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="push_pin" style="font-variation-settings: 'FILL' 1;">push_pin</span>
+</div>
+<div class="flex gap-4 relative z-10">
+<div class="relative flex-shrink-0">
+<img class="w-14 h-14 rounded-2xl object-cover ring-2 ring-primary/20" data-alt="abstract iridescent 3D geometric shape with glowing purple and blue edges on a dark background representing AI brain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv8F1JF3ppj0P6APLNNmpdSLRIpKuRATLo_011bFLvUtWp1FgPZ1ZcdYulECz6PJKFwVBhVKt8ySobQ59AvrWTRe-C2ELB2a0UpVp6DZutudIF6SGfuq1X4buFm74Pi3fYIoD5opTM4wpkNerhdfg1n0b39IZrkt_cH__jTc7JP3iAhZqhr6IdcRwXaqzj5BvcSDdbeoMaAA0PzjUymZgVeXQ3e1R2O7XrjwmmGmJchk75aTpsF3AYl0b3XQ81PFQogEdJeJ9P63s"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-4 border-surface-container rounded-full"></div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-semibold text-on-surface text-lg">Nexus Prime</h3>
+<span class="text-xs text-on-surface-variant font-medium">Just now</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2 leading-relaxed">The architectural blueprints for the neural network expansion are ready for your review. Should we proceed with the integration?</p>
+</div>
+</div>
+</div>
+<!-- Standard Chat Rows -->
+<div class="divide-y divide-outline-variant/5">
+<!-- Chat Item 1 -->
+<div class="group flex gap-4 p-4 hover:bg-surface-container/50 rounded-2xl transition-all cursor-pointer">
+<div class="flex-shrink-0">
+<img class="w-12 h-12 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="stylized macro shot of blue circuitry and fiber optic lights representing a technical coding assistant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFQs1ZV4I5jDHvuy1FAOScFgNJ0ddWIIQ86ipeHl1F1Uxu2KdGJJioXmW1GrTlbeTkx1KvIRZdAKtVGbciK9IEh7EN3sIHM1M8V9c11OBY-X_O5qgJa9gtbIIhua-VE2nu7PQed1M4UD5H2hYU05-6Sez1am3OOh_0KZut-BUTXtdRNNcnwfVbjAqu32PP3j9uPX81gW0_YtSk2AvIdqBLiC3jKLjHIWbk4coG56kpT7jTmzFUwbwC74M3myuBQqm9Yt7cETQkoyI"/>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-semibold text-on-surface truncate">Code Architect</h4>
+<span class="text-[11px] text-on-surface-variant/80 uppercase tracking-tighter">2h ago</span>
+</div>
+<p class="text-on-surface-variant text-sm truncate">I've optimized the Tailwind configuration for the intelligence framework. The build time is now 40% faster.</p>
+</div>
+</div>
+<!-- Chat Item 2 -->
+<div class="group flex gap-4 p-4 hover:bg-surface-container/50 rounded-2xl transition-all cursor-pointer">
+<div class="flex-shrink-0">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" data-icon="palette">palette</span>
+</div>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-semibold text-on-surface truncate">Creative Muse</h4>
+<span class="text-[11px] text-on-surface-variant/80 uppercase tracking-tighter">Yesterday</span>
+</div>
+<p class="text-on-surface-variant text-sm truncate">Here are the color palettes inspired by "Digital Obsidian". They emphasize atmospheric depth.</p>
+</div>
+</div>
+<!-- Chat Item 3 -->
+<div class="group flex gap-4 p-4 hover:bg-surface-container/50 rounded-2xl transition-all cursor-pointer">
+<div class="flex-shrink-0">
+<img class="w-12 h-12 rounded-2xl object-cover" data-alt="minimalist 3D render of a silver sphere floating in a dark room with a single blue light source" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb8QCM9bS3Y4rlAZbIoyEY2_u9Wai1c09WMk43EZroxvny3QA2wMnS7OFBJbk93VtBdHQtNm1qVAWacrWgw-qk7ZC2ta-wzCoQChVzuGXS96bz-bE1fXjGk9sEKXPvSQ_RV9-0e2EPcxjG1rzhPBq1zO0PhF2UYjxb-NDfCoLXRsOl689oa1RP_fMfmDnweWyp5b_EeL-c5jPpfTPxzSvpXOfM6JMVgQjOMOokfTA-iUI4vqWgpnpF52Fxmx9Og0y3n4PBZkCJORk"/>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-semibold text-on-surface truncate">Data Analyst</h4>
+<span class="text-[11px] text-on-surface-variant/80 uppercase tracking-tighter">Oct 12</span>
+</div>
+<p class="text-on-surface-variant text-sm truncate">The quarterly intelligence reports show a 15% increase in user efficiency across local models.</p>
+</div>
+</div>
+<!-- Chat Item 4 -->
+<div class="group flex gap-4 p-4 hover:bg-surface-container/50 rounded-2xl transition-all cursor-pointer">
+<div class="flex-shrink-0">
+<div class="w-12 h-12 rounded-2xl bg-surface-variant flex items-center justify-center text-primary-dim">
+<span class="material-symbols-outlined text-2xl" data-icon="terminal">terminal</span>
+</div>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h4 class="font-semibold text-on-surface truncate">SysAdmin</h4>
+<span class="text-[11px] text-on-surface-variant/80 uppercase tracking-tighter">Oct 10</span>
+</div>
+<p class="text-on-surface-variant text-sm truncate">Local server status: Active. No anomalies detected in the encryption protocols.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-28 w-16 h-16 bg-gradient-to-tr from-[#bd9dff] to-[#8a4cfc] rounded-2xl shadow-[0_10px_30px_rgba(189,157,255,0.4)] flex items-center justify-center text-on-primary-fixed active:scale-90 transition-all duration-300 ease-out z-40">
+<span class="material-symbols-outlined text-3xl font-bold" data-icon="add">add</span>
+</button>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#060e20]/80 backdrop-blur-2xl z-50 rounded-t-[24px] shadow-[0_-10px_30px_rgba(6,14,32,0.5)]">
+<!-- Active Chat Item -->
+<a class="flex flex-col items-center justify-center text-[#bd9dff] bg-[#192540] rounded-2xl px-4 py-1.5 shadow-[0_0_15px_rgba(189,157,255,0.15)] active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a3aac4] px-4 py-1.5 hover:text-[#dee5ff] transition-colors active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Models</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a3aac4] px-4 py-1.5 hover:text-[#dee5ff] transition-colors active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="extension">extension</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Skills</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a3aac4] px-4 py-1.5 hover:text-[#dee5ff] transition-colors active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

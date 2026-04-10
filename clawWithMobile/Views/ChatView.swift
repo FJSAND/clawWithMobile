@@ -2,52 +2,43 @@
 //  ChatView.swift
 //  AIWithMobile
 //
-//  主聊天界面，适配 iPhone 和 iPad
-//
+//  Digital Obsidian — Chat Interface
 
 import SwiftUI
 
 struct ChatView: View {
     @ObservedObject var viewModel: ChatViewModel
     @FocusState private var isInputFocused: Bool
-    /// 是否应该自动滚动到底部（用户手动上滑时暂停）
     @State private var autoScrollEnabled = true
-    /// 上次流式内容长度，用于节流滚动
     @State private var lastScrolledLength = 0
 
     var body: some View {
-        VStack(spacing: 0) {
-            // 消息列表
+        ZStack(alignment: .bottom) {
+            // Chat messages
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(spacing: 16) {
+                    LazyVStack(spacing: 20) {
                         ForEach(viewModel.messages) { message in
                             let isStreaming = message.id == viewModel.streamingMessageId
                             MessageBubbleView(
                                 message: message,
                                 isGenerating: isStreaming,
                                 streamingText: isStreaming ? viewModel.streamingText : nil,
-                                onDelete: {
-                                    viewModel.deleteMessage(message)
-                                }
+                                onDelete: { viewModel.deleteMessage(message) }
                             )
                             .id(message.id)
                         }
-
-                        // 底部锚点（避免滚动到气泡中间）
-                        Color.clear
-                            .frame(height: 1)
-                            .id("bottom_anchor")
+                        Color.clear.frame(height: 1).id("bottom_anchor")
                     }
-                    .padding(.vertical, 12)
+                    .padding(.top, 12)
+                    .padding(.bottom, 120) // space for floating input
                 }
-                // 新消息到来时滚到底部
+                .background(DS.surface)
                 .onChange(of: viewModel.messages.count) { _, _ in
                     autoScrollEnabled = true
                     lastScrolledLength = 0
                     scrollToBottom(proxy: proxy)
                 }
-                // 流式输出：节流滚动（每增长 80 字符才滚一次）
                 .onChange(of: viewModel.streamingText) { _, newVal in
                     guard autoScrollEnabled else { return }
                     let len = newVal.count
@@ -56,7 +47,6 @@ struct ChatView: View {
                         proxy.scrollTo("bottom_anchor", anchor: .bottom)
                     }
                 }
-                // 生成结束时确保滚到底部
                 .onChange(of: viewModel.isGenerating) { _, isGen in
                     if !isGen {
                         lastScrolledLength = 0
@@ -64,77 +54,105 @@ struct ChatView: View {
                     }
                 }
                 .onAppear {
-                    // 进入会话时滚动到底部
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                         proxy.scrollTo("bottom_anchor", anchor: .bottom)
                     }
                 }
-                .onTapGesture {
-                    isInputFocused = false
-                }
-                // 检测用户手动拖动 → 暂停自动滚动
+                .onTapGesture { isInputFocused = false }
                 .simultaneousGesture(
                     DragGesture().onChanged { value in
-                        // 用户往上滑（translation.height > 0）→ 暂停自动滚动
-                        if value.translation.height > 10 {
-                            autoScrollEnabled = false
-                        }
-                        // 用户往下滑到底 → 恢复
-                        if value.translation.height < -10 {
-                            autoScrollEnabled = true
-                        }
+                        if value.translation.height > 10 { autoScrollEnabled = false }
+                        if value.translation.height < -10 { autoScrollEnabled = true }
                     }
                 )
             }
 
-            // 上下文压缩提示
+            // Compacting indicator
             if viewModel.isCompacting {
-                HStack(spacing: 8) {
-                    ProgressView()
-                        .scaleEffect(0.8)
-                    Text("正在压缩上下文...")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.vertical, 6)
-                .frame(maxWidth: .infinity)
-                .background(.ultraThinMaterial)
+                compactingBanner
             }
 
-            Divider()
-
-            // 输入区域
-            inputBar
+            // Floating input bar
+            floatingInputBar
         }
-        .navigationTitle("Claw Mobile")
-        .navigationBarTitleDisplayMode(.inline)
+        .background(DS.surface)
     }
 
-    // MARK: - 输入栏
-
-    private var inputBar: some View {
-        HStack(alignment: .bottom, spacing: 10) {
-            TextField("输入消息...", text: $viewModel.inputText, axis: .vertical)
-                .textFieldStyle(.plain)
-                .lineLimit(1...6)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .background(Color(.systemGray6))
-                .clipShape(RoundedRectangle(cornerRadius: 20))
-                .focused($isInputFocused)
-
-            Button {
-                viewModel.sendMessage()
-                isInputFocused = false
-            } label: {
-                Image(systemName: viewModel.isGenerating ? "stop.circle.fill" : "arrow.up.circle.fill")
-                    .font(.system(size: 32))
-                    .foregroundStyle(canSend ? .blue : .gray)
-            }
-            .disabled(!canSend)
+    // MARK: - Compacting Banner
+    private var compactingBanner: some View {
+        HStack(spacing: 8) {
+            ProgressView().tint(DS.primary).scaleEffect(0.8)
+            Text(L10n.compacting)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(DS.onSurfaceVariant)
         }
-        .padding(.horizontal, 12)
         .padding(.vertical, 8)
+        .padding(.horizontal, 16)
+        .background(DS.surfaceContainerHigh.opacity(0.9), in: Capsule())
+        .padding(.bottom, 110)
+    }
+
+    // MARK: - Floating Input Bar
+    private var floatingInputBar: some View {
+        VStack(spacing: 0) {
+            // Gradient fade
+            DS.surface.opacity(0).frame(height: 20)
+
+            VStack(spacing: 8) {
+                HStack(alignment: .center, spacing: 8) {
+                    // Text input
+                    TextField(L10n.inputPlaceholder, text: $viewModel.inputText, axis: .vertical)
+                        .textFieldStyle(.plain)
+                        .lineLimit(1...6)
+                        .font(.system(size: 15))
+                        .foregroundStyle(DS.onSurface)
+                        .focused($isInputFocused)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 20)
+
+                    // Send button
+                    Button {
+                        viewModel.sendMessage()
+                        isInputFocused = false
+                    } label: {
+                        Image(systemName: viewModel.isGenerating ? "stop.fill" : "arrow.up")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(DS.onPrimaryFixed)
+                            .frame(width: 36, height: 36)
+                            .background(
+                                canSend
+                                    ? AnyShapeStyle(DS.primaryGradient)
+                                    : AnyShapeStyle(DS.surfaceContainerHighest),
+                                in: Circle()
+                            )
+                            .shadow(color: canSend ? DS.primaryGlow : .clear, radius: 8)
+                    }
+                    .disabled(!canSend)
+                    .padding(.trailing, 10)
+                }
+                .background(
+                    RoundedRectangle(cornerRadius: DS.radiusXL)
+                        .fill(DS.surfaceContainerLow.opacity(0.6))
+                        .background(
+                            RoundedRectangle(cornerRadius: DS.radiusXL)
+                                .fill(.ultraThinMaterial)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: DS.radiusXL)
+                                .stroke(DS.outlineVariant.opacity(0.2), lineWidth: 1)
+                        )
+                )
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 8)
+            .background(
+                LinearGradient(
+                    colors: [DS.surface.opacity(0), DS.surface.opacity(0.95), DS.surface],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+        }
     }
 
     private var canSend: Bool {
@@ -143,7 +161,6 @@ struct ChatView: View {
     }
 
     private func scrollToBottom(proxy: ScrollViewProxy) {
-        // 不加动画，避免和流式更新冲突导致抖动
         proxy.scrollTo("bottom_anchor", anchor: .bottom)
     }
 }

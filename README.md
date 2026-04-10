@@ -49,7 +49,13 @@ Xcode → Target `clawWithMobile` → **Signing & Capabilities**：
 
 **Signing & Capabilities** → 点击 **+ Capability** → 搜索 **Increased Memory Limit** → 添加。
 
-> 这会让 App 可以使用更多内存（~6GB），多轮对话更稳定。
+然后还需要添加 **Increased Debugging Memory Limit**：
+
+**Signing & Capabilities** → 点击 **+ Capability** → 搜索 **Increased Debugging Memory Limit** → 添加。
+
+> **Increased Memory Limit** 让 App 运行时可以使用更多内存（~6GB），多轮对话更稳定。
+>
+> **Increased Debugging Memory Limit** 提高 Xcode 调试时的内存上限，防止连接调试器时因内存不足而闪退。
 
 ### 5. 编译运行
 
