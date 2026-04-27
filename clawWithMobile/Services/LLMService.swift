@@ -9,10 +9,11 @@ import Combine
 import Foundation
 import SwiftUI
 import UIKit
-import Hub
 import MLX
 import MLXLLM
 import MLXLMCommon
+import MLXLMHFAPI
+import MLXLMTokenizers
 import MLXVLM
 
 /// 模型加载状态
@@ -61,13 +62,13 @@ struct LocalModel: Identifiable, Hashable {
 
     static let availableModels: [LocalModel] = [
         LocalModel(
-            id: "mlx-community/gemma-3-4b-it-qat-4bit",
-            displayName: "Gemma 3 4B",
-            parameterSize: "4B (4-bit QAT, ~2.5GB)",
-            description: "适合 iPhone 15 Pro / iPad Pro及以上，支持文本+图像",
+            id: "mlx-community/gemma-4-e2b-it-4bit",
+            displayName: "Gemma 4 E2B",
+            parameterSize: "E2B (4-bit, ~1.5GB)",
+            description: "Gemma 4 最新版，支持 MoE，效果更好，适合 6GB+ 设备",
             recommended: true,
-            bundleFolderName: "gemma-3-4b-4bit",
-            modelType: .vlm
+            bundleFolderName: "gemma-4-e2b-4bit",
+            modelType: .llm
         ),
         LocalModel(
             id: "mlx-community/Qwen3-4B-4bit",
@@ -76,15 +77,6 @@ struct LocalModel: Identifiable, Hashable {
             description: "中文能力强，支持 Thinking 模式，适合 iPhone 15 Pro+",
             recommended: false,
             bundleFolderName: "Qwen3-4B-4bit",
-            modelType: .llm
-        ),
-        LocalModel(
-            id: "mlx-community/gemma-3n-E2B-it-lm-4bit",
-            displayName: "Gemma 3n E2B",
-            parameterSize: "E2B (4-bit, ~1.2GB)",
-            description: "超轻量，内存占用低，适合 6GB 设备稳定运行",
-            recommended: false,
-            bundleFolderName: "gemma-3n-E2B-it-lm-4bit",
             modelType: .llm
         ),
     ]
@@ -100,18 +92,20 @@ final class LLMService: ObservableObject {
     private var modelContainer: ModelContainer?
     private var chatSession: ChatSession?
 
-    /// 生成参数：根据模型类型决定是否启用 KV Cache 量化
+    /// 生成参数：根据模型是否兼容 KV Cache 量化分别配置
     private var generateParams: GenerateParameters {
         var params = GenerateParameters()
-        let isGemma3n = selectedModel.id.contains("gemma-3n")
-        if isGemma3n {
-            // Gemma 3n 不兼容 KV Cache 量化，用更小的上限补偿
-            params.maxKVSize = 512
-        } else {
+        // Gemma 系列（含 Gemma 4）的注意力实现仅调用 `cache.update(...)`，
+        // 不支持 `QuantizedKVCache.updateQuantized`，启用 kvBits 会在生成
+        // 到 quantizedKVStart 时触发 fatalError。
+        let supportsQuantizedKV = !selectedModel.id.lowercased().contains("gemma")
+        if supportsQuantizedKV {
             params.maxKVSize = 1024      // 从 2048 降到 1024，省约 50% KV 内存
             params.kvBits = 4            // KV Cache 量化到 4-bit，内存减 75%
             params.kvGroupSize = 64
             params.quantizedKVStart = 128 // 更早开始量化（原来 256）
+        } else {
+            params.maxKVSize = 512        // 不能量化时用更小上限补偿内存
         }
         return params
     }
@@ -212,27 +206,20 @@ final class LLMService: ObservableObject {
             let container: ModelContainer
 
             if let localDir = findLocalModelDirectory() {
-                // ✅ 本地加载（无需网络）— 2.x API
+                // ✅ 本地加载（无需网络）— v3 API
                 modelState = .loading
                 downloadDetail = "正在从本地加载模型..."
                 downloadSpeed = ""
 
-                let config = ModelConfiguration(
-                    directory: localDir,
-                    defaultPrompt: ""
-                )
-                let factory: ModelFactory = selectedModel.modelType == .vlm
+                let factory: any ModelFactory = selectedModel.modelType == .vlm
                     ? VLMModelFactory.shared
                     : LLMModelFactory.shared
                 container = try await factory.loadContainer(
-                    configuration: config
-                ) { progress in
-                    DispatchQueue.main.async {
-                        self.downloadDetail = "加载中... \(Int(progress.fractionCompleted * 100))%"
-                    }
-                }
+                    from: localDir,
+                    using: TokenizersLoader()
+                )
             } else {
-                // 🌐 网络下载 — 2.x API
+                // 🌐 网络下载 — v3 API
                 modelState = .downloading(progress: 0)
                 downloadDetail = "正在连接..."
                 downloadSpeed = ""
@@ -240,23 +227,24 @@ final class LLMService: ObservableObject {
                 lastSpeedTime = .now
                 speedSamples = []
 
-                // 配置 HubApi（支持国内镜像）
-                let hubApi: HubApi
-                if useMirror {
-                    hubApi = HubApi(endpoint: "https://hf-mirror.com")
+                // 配置 HubClient（支持国内镜像）
+                let hubClient: HubClient
+                if useMirror, let mirrorURL = URL(string: "https://hf-mirror.com") {
+                    hubClient = HubClient(host: mirrorURL)
                 } else {
-                    hubApi = HubApi()
+                    hubClient = HubClient.default
                 }
 
                 let config = ModelConfiguration(
                     id: selectedModel.id,
                     defaultPrompt: ""
                 )
-                let factory: ModelFactory = selectedModel.modelType == .vlm
+                let factory: any ModelFactory = selectedModel.modelType == .vlm
                     ? VLMModelFactory.shared
                     : LLMModelFactory.shared
                 container = try await factory.loadContainer(
-                    hub: hubApi,
+                    from: hubClient,
+                    using: TokenizersLoader(),
                     configuration: config
                 ) { progress in
                     Task { @MainActor in

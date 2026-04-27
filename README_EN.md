@@ -12,7 +12,7 @@
 - 🔧 **Skills system** — Claude Code-style Skills to customize AI behavior
 - 🧩 **AI persona** — Set custom name, personality, and speaking style
 - 💾 **Persistent memory** — Remembers user preferences across sessions (say "remember..." in chat)
-- 📱 **Multi-model support** — Gemma 3 / Qwen3 / Gemma 3n, switch with one tap
+- 📱 **Multi-model support** — Gemma 4 / Qwen3, switch with one tap
 - 🪞 **China mirror** — Downloads via hf-mirror.com by default (no VPN needed)
 
 ## 📋 Requirements
@@ -65,24 +65,24 @@ Select your physical iPhone → ⌘B to build → ⌘R to run.
 
 ### Option 1: Download in-app (Recommended)
 
-1. Open the app → Select a model (e.g. **Gemma 3 4B**)
+1. Open the app → Select a model (default **Gemma 4 E2B**)
 2. Tap download — the app will fetch it from HuggingFace (or hf-mirror.com)
 3. Model loads automatically after download
 
-> First download is ~2.5GB. Wi-Fi recommended.
+> Gemma 4 E2B is ~1.5GB, Qwen3 4B is ~2.5GB. Wi-Fi recommended.
 
 ### Option 2: Pre-bundle in Xcode (Offline use)
 
-1. Download model files:
+1. Download model files (Gemma 4 E2B as example):
 
 ```bash
 pip install huggingface_hub
 
-huggingface-cli download mlx-community/gemma-3-4b-it-qat-4bit \
-  --local-dir gemma-3-4b-4bit
+huggingface-cli download mlx-community/gemma-4-e2b-it-4bit \
+  --local-dir gemma-4-e2b-4bit
 ```
 
-2. Drag the folder (e.g. `gemma-3-4b-4bit`) into the Xcode project root
+2. Drag the folder (e.g. `gemma-4-e2b-4bit`) into the Xcode project root
 3. Check **Copy items if needed** and select **Create folder references**
 4. Rebuild — the app will detect the bundled model on launch
 
@@ -96,17 +96,18 @@ huggingface-cli download mlx-community/gemma-3-4b-it-qat-4bit \
 
 ## 🎯 Supported Models
 
+The project has been upgraded to **mlx-swift-lm 3.31.3**, which natively supports the Gemma 4 family. Only two 4-bit quantized models are kept to ensure stable operation on 8GB iPhones:
+
 | Model | HuggingFace ID | Size | Notes |
 |-------|----------------|------|-------|
-| **Gemma 3 4B** ⭐ | `mlx-community/gemma-3-4b-it-qat-4bit` | ~2.5GB | Recommended, strong all-around |
+| **Gemma 4 E2B** ⭐ | `mlx-community/gemma-4-e2b-it-4bit` | ~1.5GB | Recommended, latest generation, MoE, strong quality |
 | **Qwen3 4B** | `mlx-community/Qwen3-4B-4bit` | ~2.5GB | Great for Chinese, supports CoT |
-| **Gemma 3n E2B** | `mlx-community/gemma-3n-E2B-it-lm-4bit` | ~1.2GB | Ultra-light, low memory usage |
 
-> When pre-bundling, the folder name must match the `bundleFolderName` in code (e.g. `gemma-3-4b-4bit`).
+> When pre-bundling, the folder name must match the `bundleFolderName` in code (e.g. `gemma-4-e2b-4bit`).
 
-### About Gemma 4
+### About KV Cache Quantization
 
-This project currently uses **mlx-swift-lm 2.x** (stable) which only supports **Gemma 3**. Gemma 4 support PRs ([#180](https://github.com/ml-explore/mlx-swift-lm/pull/180), [#187](https://github.com/ml-explore/mlx-swift-lm/pull/187)) have not been merged yet. Once mlx-swift-lm **3.x** lands with Gemma 4 support, this project will be updated accordingly.
+In `mlx-swift-lm 3.31.3`, **Gemma 4**'s attention implementation does not yet support `QuantizedKVCache.updateQuantized`, so the app disables 4-bit KV quantization for Gemma 4 (compensated by a smaller `maxKVSize=512`). **Qwen3** still uses the 4-bit KV quantization path. This switch is handled automatically per model in `LLMService.generateParams` — no manual configuration required.
 
 ## 🔧 Usage
 

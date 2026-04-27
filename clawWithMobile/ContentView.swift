@@ -33,8 +33,8 @@ struct ContentView: View {
             Group {
                 switch selectedTab {
                 case .chat:
-                    NavigationStack {
-                        if showChat, let vm = chatVM {
+                    if showChat, let vm = chatVM {
+                        NavigationStack {
                             ChatView(viewModel: vm)
                                 .navigationBarBackButtonHidden(true)
                                 .toolbar {
@@ -82,14 +82,15 @@ struct ContentView: View {
                                 }
                                 .toolbarBackground(DS.surface.opacity(0.6), for: .navigationBar)
                                 .toolbarBackground(.visible, for: .navigationBar)
-                        } else {
-                            ConversationListView(store: store, llmService: llmService) { conv in
-                                llmService.resetChat()
-                                chatVM = ChatViewModel(llmService: llmService, store: store, skillStore: skillStore, conversation: conv)
-                                showChat = true
-                            }
+                        }
+                    } else {
+                        ConversationListView(store: store, llmService: llmService) { conv in
+                            llmService.resetChat()
+                            chatVM = ChatViewModel(llmService: llmService, store: store, skillStore: skillStore, conversation: conv)
+                            showChat = true
                         }
                     }
+
                 case .models:
                     NavigationStack {
                         ModelPickerView(llmService: llmService) {
@@ -114,7 +115,9 @@ struct ContentView: View {
                 bottomTabBar
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(DS.surface)
+        .environment(\.horizontalSizeClass, .compact)
         .preferredColorScheme(themeManager.current.colorScheme)
         .onChange(of: skillStore.activeSkillIDs) { _, _ in
             llmService.updateInstructions(skillStore.skillSummaryForSystemPrompt)

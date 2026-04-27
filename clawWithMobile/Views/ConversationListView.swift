@@ -24,17 +24,20 @@ struct ConversationListView: View {
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
-            ScrollView {
-                VStack(spacing: 0) {
-                    headerSection
-                    if store.conversations.isEmpty {
-                        emptyState
-                    } else {
-                        searchSection
-                        conversationCards
+            VStack(spacing: 0) {
+                // Custom header (replaces NavigationStack toolbar)
+                headerBar
+                ScrollView {
+                    VStack(spacing: 0) {
+                        if store.conversations.isEmpty {
+                            emptyState
+                        } else {
+                            searchSection
+                            conversationCards
+                        }
                     }
+                    .padding(.bottom, 80)
                 }
-                .padding(.bottom, 80)
             }
             .background(DS.surface)
 
@@ -55,27 +58,22 @@ struct ConversationListView: View {
                 .padding(.bottom, 16)
             }
         }
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                HStack(spacing: 8) {
-                    Image(systemName: "bubble.left.fill")
-                        .foregroundStyle(DS.primary)
-                    Text(L10n.tabChat)
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundStyle(DS.onSurface)
-                        .tracking(-0.3)
-                }
-            }
-
-        }
-        .toolbarBackground(DS.surface.opacity(0.6), for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    // MARK: - Header
-    private var headerSection: some View {
-        EmptyView() // header is in toolbar
+    // MARK: - Header Bar
+    private var headerBar: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "bubble.left.fill")
+                .foregroundStyle(DS.primary)
+            Text(L10n.tabChat)
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(DS.onSurface)
+                .tracking(-0.3)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 48)
+        .background(DS.surface.opacity(0.6))
     }
 
     // MARK: - Search + Chips
@@ -188,6 +186,7 @@ struct ConversationListView: View {
                     .foregroundStyle(DS.onSurfaceVariant.opacity(0.6))
             }
         }
+        .frame(maxWidth: .infinity)
     }
 
     // MARK: - Helpers

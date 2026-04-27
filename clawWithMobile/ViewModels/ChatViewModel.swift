@@ -31,10 +31,7 @@ final class ChatViewModel: ObservableObject {
     // MARK: - Auto Compact 配置
 
     /// 触发压缩的消息数阈值（iPhone 内存有限，尽早压缩）
-    private var compactThreshold: Int {
-        // Gemma 3n 无法量化 KV Cache，需要更早压缩
-        llmService.selectedModel.id.contains("gemma-3n") ? 4 : 6
-    }
+    private let compactThreshold: Int = 6
     /// 压缩后保留最近几条消息
     private let keepRecentCount = 2
 

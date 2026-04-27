@@ -12,7 +12,7 @@
 - 🔧 **技能系统** — 类似 Claude Code 的 Skills，可自定义 AI 行为
 - 🧩 **AI 个性** — 自定义 AI 的名字、性格、说话风格
 - 💾 **持久记忆** — 跨会话记住用户偏好（聊天中说"记住…"即可）
-- 📱 **多模型支持** — Gemma 3 / Qwen3 / Gemma 3n，一键切换
+- 📱 **多模型支持** — Gemma 4 / Qwen3，一键切换
 - 🪞 **国内镜像** — 默认使用 hf-mirror.com 下载，无需翻墙
 
 ## 📋 系统要求
@@ -63,38 +63,38 @@ Xcode → Target `clawWithMobile` → **Signing & Capabilities**：
 
 ## 📦 模型导入
 
-App 支持三种模型，你可以选择以下任一方式导入：
+App 内置 **Gemma 4 E2B** 和 **Qwen3 4B** 两个模型，可任选一种方式导入：
 
 ### 方式一：App 内直接下载（推荐）
 
-1. 打开 App → 选择一个模型（如 **Gemma 3 4B**）
+1. 打开 App → 选择一个模型（默认 **Gemma 4 E2B**）
 2. 点击下载按钮，App 会自动从 hf-mirror.com 下载到设备
 3. 下载完成后自动加载
 
-> 首次下载约 2.5GB，建议在 Wi-Fi 环境下进行。
+> Gemma 4 E2B 约 1.5GB，Qwen3 4B 约 2.5GB，建议在 Wi-Fi 环境下进行。
 
 ### 方式二：预置到 App Bundle（离线使用）
 
 适合不想等下载的场景。把模型文件夹放入 Xcode 项目：
 
-1. 从 HuggingFace 下载模型文件（以 Gemma 3 4B 为例）：
+1. 从 HuggingFace 下载模型文件（以 Gemma 4 E2B 为例）：
 
 
 ```bash
 # 安装 huggingface-cli（如果没有）
 pip install huggingface_hub
 
-# 下载 Gemma 3 4B 量化版
-huggingface-cli download mlx-community/gemma-3-4b-it-qat-4bit \
-  --local-dir gemma-3-4b-4bit
+# 下载 Gemma 4 E2B 4-bit 量化版
+huggingface-cli download mlx-community/gemma-4-e2b-it-4bit \
+  --local-dir gemma-4-e2b-4bit
 
 # 或使用国内镜像
 HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
-  mlx-community/gemma-3-4b-it-qat-4bit \
-  --local-dir gemma-3-4b-4bit
+  mlx-community/gemma-4-e2b-it-4bit \
+  --local-dir gemma-4-e2b-4bit
 ```
 
-2. 将下载的文件夹（如 `gemma-3-4b-4bit`）拖入 Xcode 项目的根目录
+2. 将下载的文件夹（如 `gemma-4-e2b-4bit`）拖入 Xcode 项目的根目录
 3. 确保 **Copy items if needed** 勾选，**Create folder references** 选中
 4. 重新编译运行，App 启动时会自动检测到本地模型
 
@@ -108,17 +108,18 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 
 ## 🎯 支持的模型
 
+当前项目已升级到 **mlx-swift-lm 3.31.3**，原生支持 Gemma 4 系列。为了在 8GB iPhone 上稳定运行，仅保留两个 4-bit 量化模型：
+
 | 模型 | HuggingFace ID | 大小 | 说明 |
 |------|----------------|------|------|
-| **Gemma 3 4B** ⭐ | `mlx-community/gemma-3-4b-it-qat-4bit` | ~2.5GB | 推荐，综合能力强，支持图像 |
+| **Gemma 4 E2B** ⭐ | `mlx-community/gemma-4-e2b-it-4bit` | ~1.5GB | 推荐，最新一代，支持 MoE，效果好 |
 | **Qwen3 4B** | `mlx-community/Qwen3-4B-4bit` | ~2.5GB | 中文优秀，支持思维链 |
-| **Gemma 3n E2B** | `mlx-community/gemma-3n-E2B-it-lm-4bit` | ~1.2GB | 超轻量，内存占用低 |
 
-> 预置到 Bundle 时，模型文件夹名必须与代码中 `bundleFolderName` 对应（如 `gemma-3-4b-4bit`）。
+> 预置到 Bundle 时，模型文件夹名必须与代码中 `bundleFolderName` 对应（如 `gemma-4-e2b-4bit`）。
 
-### 关于 Gemma 4
+### 关于 KV Cache 量化
 
-当前项目使用 **mlx-swift-lm 2.x**（稳定版），仅支持 **Gemma 3** 系列。Gemma 4 的支持 PR（[#180](https://github.com/ml-explore/mlx-swift-lm/pull/180)、[#187](https://github.com/ml-explore/mlx-swift-lm/pull/187)）尚未合并到 mlx-swift-lm 主分支。待 mlx-swift-lm 升级到 **3.x** 并合并 Gemma 4 支持后，本项目将跟进适配。
+`mlx-swift-lm 3.31.3` 中 **Gemma 4** 的 attention 实现尚未支持 `QuantizedKVCache.updateQuantized`，因此 App 对 Gemma 4 关闭了 4-bit KV 量化（用更小的 `maxKVSize=512` 补偿）；**Qwen3** 仍走 4-bit KV 量化路径。这部分逻辑在 `LLMService.generateParams` 中按模型自动切换，无需手动配置。
 
 ## 🔧 功能使用
 

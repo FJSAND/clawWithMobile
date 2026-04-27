@@ -7,10 +7,36 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		106EC88E2F9F41D10031601A /* MLXLMHFAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 10D529802F876D2D0064E7BC /* MLXLMHFAPI */; };
+		106EC88F2F9F41D10031601A /* MLXLMTokenizers in Frameworks */ = {isa = PBXBuildFile; productRef = 10D529822F876D2D0064E7BC /* MLXLMTokenizers */; };
 		10D529732F876D2D0064E7BC /* MLXEmbedders in Frameworks */ = {isa = PBXBuildFile; productRef = 10D529722F876D2D0064E7BC /* MLXEmbedders */; };
 		10D529752F876D2D0064E7BC /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = 10D529742F876D2D0064E7BC /* MLXLLM */; };
 		10D529772F876D2D0064E7BC /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 10D529762F876D2D0064E7BC /* MLXLMCommon */; };
 		10D529792F876D2D0064E7BC /* MLXVLM in Frameworks */ = {isa = PBXBuildFile; productRef = 10D529782F876D2D0064E7BC /* MLXVLM */; };
+		FB000100000000000000FF /* clawWithMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000100000000000000FF /* clawWithMobileApp.swift */; };
+		FB000200000000000000FF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000200000000000000FF /* ContentView.swift */; };
+		FB000300000000000000FF /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000300000000000000FF /* ChatMessage.swift */; };
+		FB000400000000000000FF /* Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000400000000000000FF /* Conversation.swift */; };
+		FB000500000000000000FF /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000500000000000000FF /* Skill.swift */; };
+		FB000600000000000000FF /* ConversationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000600000000000000FF /* ConversationStore.swift */; };
+		FB000700000000000000FF /* LLMService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000700000000000000FF /* LLMService.swift */; };
+		FB000800000000000000FF /* MemoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000800000000000000FF /* MemoryStore.swift */; };
+		FB000900000000000000FF /* PersonaSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000900000000000000FF /* PersonaSettings.swift */; };
+		FB000A00000000000000FF /* SkillStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000A00000000000000FF /* SkillStore.swift */; };
+		FB000B00000000000000FF /* DesignTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000B00000000000000FF /* DesignTheme.swift */; };
+		FB000C00000000000000FF /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000C00000000000000FF /* L10n.swift */; };
+		FB000D00000000000000FF /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000D00000000000000FF /* ChatViewModel.swift */; };
+		FB000E00000000000000FF /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000E00000000000000FF /* ChatView.swift */; };
+		FB000F00000000000000FF /* ConversationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000F00000000000000FF /* ConversationListView.swift */; };
+		FB001000000000000000FF /* MessageBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001000000000000000FF /* MessageBubbleView.swift */; };
+		FB001100000000000000FF /* ModelPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001100000000000000FF /* ModelPickerView.swift */; };
+		FB001200000000000000FF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001200000000000000FF /* SettingsView.swift */; };
+		FB001300000000000000FF /* SkillCreatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001300000000000000FF /* SkillCreatorView.swift */; };
+		FB001400000000000000FF /* SkillPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001400000000000000FF /* SkillPickerView.swift */; };
+		FB001500000000000000FF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA001500000000000000FF /* Assets.xcassets */; };
+		FB001800000000000000FF /* clawWithMobileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001800000000000000FF /* clawWithMobileTests.swift */; };
+		FB001900000000000000FF /* clawWithMobileUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001900000000000000FF /* clawWithMobileUITests.swift */; };
+		FB001A00000000000000FF /* clawWithMobileUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001A00000000000000FF /* clawWithMobileUITestsLaunchTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,44 +60,41 @@
 		10A66D2B2F8750DE006855AB /* clawWithMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = clawWithMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		10A66D382F8750DF006855AB /* clawWithMobileTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = clawWithMobileTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		10A66D422F8750DF006855AB /* clawWithMobileUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = clawWithMobileUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA000100000000000000FF /* clawWithMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clawWithMobileApp.swift; sourceTree = "<group>"; };
+		FA000200000000000000FF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		FA000300000000000000FF /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		FA000400000000000000FF /* Conversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Conversation.swift; sourceTree = "<group>"; };
+		FA000500000000000000FF /* Skill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skill.swift; sourceTree = "<group>"; };
+		FA000600000000000000FF /* ConversationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationStore.swift; sourceTree = "<group>"; };
+		FA000700000000000000FF /* LLMService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMService.swift; sourceTree = "<group>"; };
+		FA000800000000000000FF /* MemoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryStore.swift; sourceTree = "<group>"; };
+		FA000900000000000000FF /* PersonaSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaSettings.swift; sourceTree = "<group>"; };
+		FA000A00000000000000FF /* SkillStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillStore.swift; sourceTree = "<group>"; };
+		FA000B00000000000000FF /* DesignTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTheme.swift; sourceTree = "<group>"; };
+		FA000C00000000000000FF /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		FA000D00000000000000FF /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
+		FA000E00000000000000FF /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		FA000F00000000000000FF /* ConversationListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationListView.swift; sourceTree = "<group>"; };
+		FA001000000000000000FF /* MessageBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubbleView.swift; sourceTree = "<group>"; };
+		FA001100000000000000FF /* ModelPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelPickerView.swift; sourceTree = "<group>"; };
+		FA001200000000000000FF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		FA001300000000000000FF /* SkillCreatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillCreatorView.swift; sourceTree = "<group>"; };
+		FA001400000000000000FF /* SkillPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillPickerView.swift; sourceTree = "<group>"; };
+		FA001500000000000000FF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FA001600000000000000FF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FA001700000000000000FF /* clawWithMobile.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = clawWithMobile.entitlements; sourceTree = "<group>"; };
+		FA001800000000000000FF /* clawWithMobileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clawWithMobileTests.swift; sourceTree = "<group>"; };
+		FA001900000000000000FF /* clawWithMobileUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clawWithMobileUITests.swift; sourceTree = "<group>"; };
+		FA001A00000000000000FF /* clawWithMobileUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clawWithMobileUITestsLaunchTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		10D81F962F877B6D00FF6540 /* Exceptions for "clawWithMobile" folder in "clawWithMobile" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 10A66D2A2F8750DE006855AB /* clawWithMobile */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		10A66D2D2F8750DE006855AB /* clawWithMobile */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				10D81F962F877B6D00FF6540 /* Exceptions for "clawWithMobile" folder in "clawWithMobile" target */,
-			);
-			path = clawWithMobile;
-			sourceTree = "<group>";
-		};
-		10A66D3B2F8750DF006855AB /* clawWithMobileTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = clawWithMobileTests;
-			sourceTree = "<group>";
-		};
-		10A66D452F8750DF006855AB /* clawWithMobileUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = clawWithMobileUITests;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		10A66D282F8750DE006855AB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				106EC88F2F9F41D10031601A /* MLXLMTokenizers in Frameworks */,
+				106EC88E2F9F41D10031601A /* MLXLMHFAPI in Frameworks */,
 				10D529752F876D2D0064E7BC /* MLXLLM in Frameworks */,
 				10D529772F876D2D0064E7BC /* MLXLMCommon in Frameworks */,
 				10D529792F876D2D0064E7BC /* MLXVLM in Frameworks */,
@@ -99,9 +122,9 @@
 		10A66D222F8750DE006855AB = {
 			isa = PBXGroup;
 			children = (
-				10A66D2D2F8750DE006855AB /* clawWithMobile */,
-				10A66D3B2F8750DF006855AB /* clawWithMobileTests */,
-				10A66D452F8750DF006855AB /* clawWithMobileUITests */,
+				FC000100000000000000FF /* clawWithMobile */,
+				FC000700000000000000FF /* clawWithMobileTests */,
+				FC000800000000000000FF /* clawWithMobileUITests */,
 				10D529712F876D2D0064E7BC /* Frameworks */,
 				10A66D2C2F8750DE006855AB /* Products */,
 			);
@@ -124,6 +147,93 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		FC000100000000000000FF /* clawWithMobile */ = {
+			isa = PBXGroup;
+			children = (
+				FA000100000000000000FF /* clawWithMobileApp.swift */,
+				FA000200000000000000FF /* ContentView.swift */,
+				FA001500000000000000FF /* Assets.xcassets */,
+				FA001600000000000000FF /* Info.plist */,
+				FA001700000000000000FF /* clawWithMobile.entitlements */,
+				FC000200000000000000FF /* Models */,
+				FC000300000000000000FF /* Services */,
+				FC000400000000000000FF /* Theme */,
+				FC000500000000000000FF /* ViewModels */,
+				FC000600000000000000FF /* Views */,
+			);
+			path = clawWithMobile;
+			sourceTree = "<group>";
+		};
+		FC000200000000000000FF /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				FA000300000000000000FF /* ChatMessage.swift */,
+				FA000400000000000000FF /* Conversation.swift */,
+				FA000500000000000000FF /* Skill.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FC000300000000000000FF /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				FA000600000000000000FF /* ConversationStore.swift */,
+				FA000700000000000000FF /* LLMService.swift */,
+				FA000800000000000000FF /* MemoryStore.swift */,
+				FA000900000000000000FF /* PersonaSettings.swift */,
+				FA000A00000000000000FF /* SkillStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		FC000400000000000000FF /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				FA000B00000000000000FF /* DesignTheme.swift */,
+				FA000C00000000000000FF /* L10n.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		FC000500000000000000FF /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				FA000D00000000000000FF /* ChatViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		FC000600000000000000FF /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FA000E00000000000000FF /* ChatView.swift */,
+				FA000F00000000000000FF /* ConversationListView.swift */,
+				FA001000000000000000FF /* MessageBubbleView.swift */,
+				FA001100000000000000FF /* ModelPickerView.swift */,
+				FA001200000000000000FF /* SettingsView.swift */,
+				FA001300000000000000FF /* SkillCreatorView.swift */,
+				FA001400000000000000FF /* SkillPickerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		FC000700000000000000FF /* clawWithMobileTests */ = {
+			isa = PBXGroup;
+			children = (
+				FA001800000000000000FF /* clawWithMobileTests.swift */,
+			);
+			path = clawWithMobileTests;
+			sourceTree = "<group>";
+		};
+		FC000800000000000000FF /* clawWithMobileUITests */ = {
+			isa = PBXGroup;
+			children = (
+				FA001900000000000000FF /* clawWithMobileUITests.swift */,
+				FA001A00000000000000FF /* clawWithMobileUITestsLaunchTests.swift */,
+			);
+			path = clawWithMobileUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -140,15 +250,14 @@
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				10A66D2D2F8750DE006855AB /* clawWithMobile */,
-			);
 			name = clawWithMobile;
 			packageProductDependencies = (
 				10D529722F876D2D0064E7BC /* MLXEmbedders */,
 				10D529742F876D2D0064E7BC /* MLXLLM */,
 				10D529762F876D2D0064E7BC /* MLXLMCommon */,
 				10D529782F876D2D0064E7BC /* MLXVLM */,
+				10D529802F876D2D0064E7BC /* MLXLMHFAPI */,
+				10D529822F876D2D0064E7BC /* MLXLMTokenizers */,
 			);
 			productName = clawWithMobile;
 			productReference = 10A66D2B2F8750DE006855AB /* clawWithMobile.app */;
@@ -166,9 +275,6 @@
 			);
 			dependencies = (
 				10A66D3A2F8750DF006855AB /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				10A66D3B2F8750DF006855AB /* clawWithMobileTests */,
 			);
 			name = clawWithMobileTests;
 			packageProductDependencies = (
@@ -189,9 +295,6 @@
 			);
 			dependencies = (
 				10A66D442F8750DF006855AB /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				10A66D452F8750DF006855AB /* clawWithMobileUITests */,
 			);
 			name = clawWithMobileUITests;
 			packageProductDependencies = (
@@ -234,6 +337,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				10D526852F8763220064E7BC /* XCRemoteSwiftPackageReference "mlx-swift-lm" */,
+				10D5269A2F8763220064E7BC /* XCRemoteSwiftPackageReference "swift-hf-api-mlx" */,
+				10D5269B2F8763220064E7BC /* XCRemoteSwiftPackageReference "swift-tokenizers-mlx" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 10A66D2C2F8750DE006855AB /* Products */;
@@ -252,6 +357,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FB001500000000000000FF /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -297,6 +403,26 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FB000100000000000000FF /* clawWithMobileApp.swift in Sources */,
+				FB000200000000000000FF /* ContentView.swift in Sources */,
+				FB000300000000000000FF /* ChatMessage.swift in Sources */,
+				FB000400000000000000FF /* Conversation.swift in Sources */,
+				FB000500000000000000FF /* Skill.swift in Sources */,
+				FB000600000000000000FF /* ConversationStore.swift in Sources */,
+				FB000700000000000000FF /* LLMService.swift in Sources */,
+				FB000800000000000000FF /* MemoryStore.swift in Sources */,
+				FB000900000000000000FF /* PersonaSettings.swift in Sources */,
+				FB000A00000000000000FF /* SkillStore.swift in Sources */,
+				FB000B00000000000000FF /* DesignTheme.swift in Sources */,
+				FB000C00000000000000FF /* L10n.swift in Sources */,
+				FB000D00000000000000FF /* ChatViewModel.swift in Sources */,
+				FB000E00000000000000FF /* ChatView.swift in Sources */,
+				FB000F00000000000000FF /* ConversationListView.swift in Sources */,
+				FB001000000000000000FF /* MessageBubbleView.swift in Sources */,
+				FB001100000000000000FF /* ModelPickerView.swift in Sources */,
+				FB001200000000000000FF /* SettingsView.swift in Sources */,
+				FB001300000000000000FF /* SkillCreatorView.swift in Sources */,
+				FB001400000000000000FF /* SkillPickerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -304,6 +430,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FB001800000000000000FF /* clawWithMobileTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,6 +438,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FB001900000000000000FF /* clawWithMobileUITests.swift in Sources */,
+				FB001A00000000000000FF /* clawWithMobileUITestsLaunchTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -470,8 +599,8 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UIFileSharingEnabled = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -509,8 +638,8 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UIFileSharingEnabled = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -660,7 +789,23 @@
 			repositoryURL = "https://github.com/ml-explore/mlx-swift-lm";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.31.3;
+				minimumVersion = 3.31.3;
+			};
+		};
+		10D5269A2F8763220064E7BC /* XCRemoteSwiftPackageReference "swift-hf-api-mlx" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/DePasqualeOrg/swift-hf-api-mlx";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.2.0;
+			};
+		};
+		10D5269B2F8763220064E7BC /* XCRemoteSwiftPackageReference "swift-tokenizers-mlx" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/DePasqualeOrg/swift-tokenizers-mlx";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.2.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -685,6 +830,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 10D526852F8763220064E7BC /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
 			productName = MLXVLM;
+		};
+		10D529802F876D2D0064E7BC /* MLXLMHFAPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 10D5269A2F8763220064E7BC /* XCRemoteSwiftPackageReference "swift-hf-api-mlx" */;
+			productName = MLXLMHFAPI;
+		};
+		10D529822F876D2D0064E7BC /* MLXLMTokenizers */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 10D5269B2F8763220064E7BC /* XCRemoteSwiftPackageReference "swift-tokenizers-mlx" */;
+			productName = MLXLMTokenizers;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
