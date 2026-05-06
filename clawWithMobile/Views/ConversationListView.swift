@@ -63,17 +63,13 @@ struct ConversationListView: View {
 
     // MARK: - Header Bar
     private var headerBar: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "bubble.left.fill")
-                .foregroundStyle(DS.primary)
-            Text(L10n.tabChat)
-                .font(.system(size: 18, weight: .bold))
-                .foregroundStyle(DS.onSurface)
-                .tracking(-0.3)
-        }
-        .frame(maxWidth: .infinity)
-        .frame(height: 48)
-        .background(DS.surface.opacity(0.6))
+        Text(L10n.tabChat)
+            .font(.system(size: 18, weight: .bold))
+            .foregroundStyle(DS.onSurface)
+            .tracking(-0.3)
+            .frame(maxWidth: .infinity)
+            .frame(height: 48)
+            .background(DS.surface.opacity(0.6))
     }
 
     // MARK: - Search + Chips

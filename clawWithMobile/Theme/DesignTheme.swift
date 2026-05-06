@@ -24,10 +24,24 @@ enum AppTheme: String, CaseIterable {
 
 final class ThemeManager: ObservableObject {
     static let shared = ThemeManager()
-    @AppStorage("app_theme") var current: AppTheme = .dark {
-        didSet { objectWillChange.send() }
+    private static let storageKey = "app_theme"
+
+    @Published var current: AppTheme {
+        didSet {
+            UserDefaults.standard.set(current.rawValue, forKey: Self.storageKey)
+        }
     }
     var isDark: Bool { current == .dark }
+
+    private init() {
+        if let raw = UserDefaults.standard.string(forKey: Self.storageKey),
+           let saved = AppTheme(rawValue: raw) {
+            self.current = saved
+        } else {
+            // First launch — default to light
+            self.current = .light
+        }
+    }
 }
 
 // MARK: - "Digital Obsidian" Design System

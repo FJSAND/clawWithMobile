@@ -33,13 +33,9 @@ struct SkillPickerView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                HStack(spacing: 8) {
-                    Image(systemName: "puzzlepiece.extension")
-                        .foregroundStyle(DS.primary)
-                    Text(L10n.tabSkills)
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundStyle(DS.onSurface)
-                }
+                Text(L10n.tabSkills)
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(DS.onSurface)
             }
         }
         .toolbarBackground(DS.surface.opacity(0.6), for: .navigationBar)

@@ -11,30 +11,52 @@ struct ModelPickerView: View {
     @ObservedObject var llmService: LLMService
     @ObservedObject private var lang = LanguageManager.shared
     let onModelReady: () -> Void
+    @State private var showImportGuide = false
+    @AppStorage("has_shown_import_guide") private var hasShownImportGuide = false
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                heroSection
-                modelGrid
+        ZStack {
+            ScrollView {
+                VStack(spacing: 0) {
+                    heroSection
+                    modelGrid
+                }
+                .padding(.bottom, 80)
             }
-            .padding(.bottom, 80)
+            .background(DS.surface)
+
+            ImportGuidePopup(isPresented: $showImportGuide)
+                .zIndex(10)
         }
-        .background(DS.surface)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                HStack(spacing: 8) {
-                    Image(systemName: "cpu")
+                Text(L10n.tabModels)
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(DS.onSurface)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showImportGuide = true
+                } label: {
+                    Image(systemName: "questionmark")
+                        .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(DS.primary)
-                    Text(L10n.tabModels)
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundStyle(DS.onSurface)
                 }
+                .accessibilityLabel(L10n.importGuideHelp)
             }
         }
         .toolbarBackground(DS.surface.opacity(0.6), for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
+        .onAppear {
+            if !hasShownImportGuide {
+                // Slight delay so the popup animates in after the view settles
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+                    showImportGuide = true
+                    hasShownImportGuide = true
+                }
+            }
+        }
         .onChange(of: llmService.modelState) { oldVal, newVal in
             if oldVal != .ready && newVal == .ready {
                 onModelReady()

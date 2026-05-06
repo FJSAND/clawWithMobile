@@ -20,6 +20,7 @@ struct SettingsView: View {
                 personaSection
                 memorySection
                 appSettingsSection
+                appInfoSection
             }
             .padding(.bottom, 80)
         }
@@ -30,13 +31,9 @@ struct SettingsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                HStack(spacing: 8) {
-                    Image(systemName: "person.fill")
-                        .foregroundStyle(DS.primary)
-                    Text(L10n.tabProfile)
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundStyle(DS.onSurface)
-                }
+                Text(L10n.tabProfile)
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(DS.onSurface)
             }
         }
         .toolbarBackground(DS.surface.opacity(0.6), for: .navigationBar)
@@ -364,5 +361,126 @@ struct SettingsView: View {
         if t.contains("喜欢") || t.contains("prefer") { return "heart" }
         if t.contains("名") || t.contains("name") || t.contains("叫") { return "person" }
         return "lightbulb"
+    }
+
+    // MARK: - App Info Section
+    private var appVersionString: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+    }
+
+    private var appBuildString: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+    }
+
+    private var appInfoSection: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // Header
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L10n.appInfoLabel)
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(DS.secondary)
+                    .tracking(2)
+                Text(L10n.appInfoTitle)
+                    .font(.system(size: 28, weight: .heavy))
+                    .foregroundStyle(DS.onSurface)
+            }
+            .padding(.horizontal, 20)
+
+            // Brand card
+            HStack(spacing: 14) {
+                Image("logo")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 56, height: 56)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .shadow(color: DS.primaryGlow, radius: 8, x: 0, y: 4)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L10n.appBrandName)
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundStyle(DS.onSurface)
+                    Text(L10n.appTagline)
+                        .font(.system(size: 12))
+                        .foregroundStyle(DS.onSurfaceVariant)
+                        .lineLimit(2)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(14)
+            .background(DS.surfaceContainerHighest, in: RoundedRectangle(cornerRadius: DS.radiusLG))
+            .padding(.horizontal, 16)
+
+            // Version row
+            HStack(spacing: 12) {
+                appInfoMeta(icon: "number", label: L10n.versionLabel, value: appVersionString)
+                appInfoMeta(icon: "hammer", label: L10n.buildLabel, value: appBuildString)
+            }
+            .padding(.horizontal, 16)
+
+            // Links
+            VStack(spacing: 8) {
+                appInfoLink(icon: "globe", title: L10n.officialWebsite, url: "https://www.lynto.com.cn")
+                appInfoLink(icon: "lock.shield", title: L10n.privacyPolicy, url: "https://www.lynto.com.cn/privacy.html")
+                appInfoLink(icon: "envelope", title: L10n.contactSupport, url: "mailto:fjsand@163.com")
+            }
+            .padding(.horizontal, 16)
+
+            // Copyright
+            Text(L10n.copyrightText)
+                .font(.system(size: 11))
+                .foregroundStyle(DS.onSurfaceVariant.opacity(0.7))
+                .frame(maxWidth: .infinity)
+                .padding(.top, 8)
+        }
+    }
+
+    private func appInfoMeta(icon: String, label: String, value: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon)
+                .font(.system(size: 14))
+                .foregroundStyle(DS.primary)
+                .frame(width: 28, height: 28)
+                .background(DS.primary.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(label)
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(DS.onSurfaceVariant)
+                    .tracking(1)
+                Text(value)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(DS.onSurface)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity)
+        .background(DS.surfaceContainer, in: RoundedRectangle(cornerRadius: DS.radiusMD))
+    }
+
+    private func appInfoLink(icon: String, title: String, url: String) -> some View {
+        Button {
+            if let u = URL(string: url) {
+                UIApplication.shared.open(u)
+            }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .font(.system(size: 14))
+                    .foregroundStyle(DS.secondary)
+                    .frame(width: 28, height: 28)
+                    .background(DS.secondary.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+                Text(title)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(DS.onSurface)
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.up.right")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(DS.onSurfaceVariant)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(DS.surfaceContainerHighest, in: RoundedRectangle(cornerRadius: DS.radiusMD))
+        }
+        .buttonStyle(.plain)
     }
 }

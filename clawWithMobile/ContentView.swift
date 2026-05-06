@@ -131,7 +131,7 @@ struct ContentView: View {
             tabItem(icon: "cpu", label: L10n.tabModels, tab: .models)
             tabItem(icon: "bubble.left.fill", label: L10n.tabChat, tab: .chat)
             tabItem(icon: "puzzlepiece.extension", label: L10n.tabSkills, tab: .skills)
-            tabItem(icon: "person.fill", label: L10n.tabProfile, tab: .profile)
+            tabItem(icon: "gearshape.fill", label: L10n.tabProfile, tab: .profile)
         }
         .padding(.horizontal, 16)
         .padding(.top, 30)

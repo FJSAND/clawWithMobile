@@ -17,8 +17,23 @@ enum AppLanguage: String, CaseIterable {
 
 final class LanguageManager: ObservableObject {
     static let shared = LanguageManager()
-    @AppStorage("app_language") var current: AppLanguage = .zh {
-        didSet { objectWillChange.send() }
+    private static let storageKey = "app_language"
+
+    @Published var current: AppLanguage {
+        didSet {
+            UserDefaults.standard.set(current.rawValue, forKey: Self.storageKey)
+        }
+    }
+
+    private init() {
+        if let raw = UserDefaults.standard.string(forKey: Self.storageKey),
+           let saved = AppLanguage(rawValue: raw) {
+            self.current = saved
+        } else {
+            // First launch — follow the system preferred language
+            let pref = Locale.preferredLanguages.first ?? "en"
+            self.current = pref.lowercased().hasPrefix("zh") ? .zh : .en
+        }
     }
 }
 
@@ -30,7 +45,7 @@ enum L10n {
 
     // MARK: Tabs
     static var tabChat: String { isEN ? "Chat" : "对话" }
-    static var tabModels: String { isEN ? "Models" : "模型" }
+    static var tabModels: String { isEN ? "Lynto" : "聆拓" }
     static var tabSkills: String { isEN ? "Skills" : "技能" }
     static var tabProfile: String { isEN ? "Personal" : "个性化" }
 
@@ -53,7 +68,7 @@ enum L10n {
 
     // MARK: Models
     static var chooseYour: String { isEN ? "Choose Your" : "选择你的" }
-    static var localLLM: String { "Large Language Model" }
+    static var localLLM: String { isEN ? "Large Language Model" : "大语言 文本 模型" }
     static var modelsSubtitle: String { isEN ? "Download and configure LLMs to run entirely on your hardware. Zero data leaks, total privacy." : "下载并配置本地运行的大模型，零数据泄漏，完全私密。" }
     static var modelActive: String { isEN ? "MODEL ACTIVE" : "模型运行中" }
     static var systemReady: String { isEN ? "SYSTEM READY" : "系统就绪" }
@@ -135,4 +150,29 @@ enum L10n {
     static var appSettingsTitle: String { isEN ? "App" : "应用" }
     static var languageLabel: String { isEN ? "Language" : "语言" }
     static var themeLabel: String { isEN ? "Theme" : "主题" }
+
+    // MARK: Profile / App Info
+    static var appInfoLabel: String { isEN ? "ABOUT" : "关于" }
+    static var appInfoTitle: String { isEN ? "App Info" : "应用信息" }
+    static var appBrandName: String { "聆拓 Lynto" }
+    static var appTagline: String { isEN ? "Connecting AI with tools — your personal local intelligence." : "连接 AI 与工具，打造属于你的本地智能。" }
+    static var versionLabel: String { isEN ? "Version" : "版本" }
+    static var buildLabel: String { isEN ? "Build" : "构建号" }
+    static var privacyPolicy: String { isEN ? "Privacy Policy" : "隐私政策" }
+    static var officialWebsite: String { isEN ? "Official Website" : "官方网站" }
+    static var contactSupport: String { isEN ? "Contact Support" : "联系支持" }
+    static var copyrightText: String { isEN ? "© 2024–2026 FJSAND. All rights reserved." : "© 2024–2026 FJSAND 版权所有" }
+
+    // MARK: Models / Import Guide
+    static var importGuideTitle: String { isEN ? "How to Import Models" : "如何导入模型" }
+    static var importGuideSubtitle: String { isEN ? "Choose any of the three methods below to get a model running on-device." : "任选下方一种方式，将模型部署到本机运行。" }
+    static var importMethod1Title: String { isEN ? "In-App Download (Recommended)" : "App 内直接下载（推荐）" }
+    static var importMethod1Body: String { isEN ? "Pick a model on this page and tap Download. Lynto fetches weights from hf-mirror.com and auto-loads when finished." : "在本页选择一个模型，点击下载按钮。Lynto 会自动从 hf-mirror.com 拉取权重，下载完成后自动加载。" }
+    static var importMethod2Title: String { isEN ? "Pre-bundle into the App" : "预置到 App Bundle（离线）" }
+    static var importMethod2Body: String { isEN ? "Use huggingface-cli to download weights, drag the folder into the Xcode project root (Create folder references), then rebuild." : "使用 huggingface-cli 下载权重，把文件夹拖进 Xcode 工程根目录（勾选 Create folder references），重新编译即可。" }
+    static var importMethod3Title: String { isEN ? "Transfer via Finder" : "通过 Finder 传输" }
+    static var importMethod3Body: String { isEN ? "First, tap a link below to download the model. Then connect iPhone to Mac → open Finder → Files tab → find Lynto → drop the model folder into Documents. Restart the app to detect it." : "先点击下方链接下载模型。然后 iPhone 连接 Mac → 打开 Finder → 文件标签页 → 找到 Lynto → 把模型文件夹拖进 Documents。重启 App 自动识别。" }
+    static var importMethod3LinkLabel: String { isEN ? "Recommended model" : "推荐模型" }
+    static var importDoneButton: String { isEN ? "Got it" : "我知道了" }
+    static var importGuideHelp: String { isEN ? "Import Guide" : "导入指南" }
 }

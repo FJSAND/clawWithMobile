@@ -37,6 +37,8 @@
 		FB001800000000000000FF /* clawWithMobileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001800000000000000FF /* clawWithMobileTests.swift */; };
 		FB001900000000000000FF /* clawWithMobileUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001900000000000000FF /* clawWithMobileUITests.swift */; };
 		FB001A00000000000000FF /* clawWithMobileUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001A00000000000000FF /* clawWithMobileUITestsLaunchTests.swift */; };
+		FB001B00000000000000FF /* ImportGuidePopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001B00000000000000FF /* ImportGuidePopup.swift */; };
+		FB001C00000000000000FF /* SplashVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA001C00000000000000FF /* SplashVideoView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,7 +88,17 @@
 		FA001800000000000000FF /* clawWithMobileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clawWithMobileTests.swift; sourceTree = "<group>"; };
 		FA001900000000000000FF /* clawWithMobileUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clawWithMobileUITests.swift; sourceTree = "<group>"; };
 		FA001A00000000000000FF /* clawWithMobileUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clawWithMobileUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		FA001B00000000000000FF /* ImportGuidePopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportGuidePopup.swift; sourceTree = "<group>"; };
+		FA001C00000000000000FF /* SplashVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashVideoView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		1054C8282FAAFFFA0023C20C /* Video */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Video;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		10A66D282F8750DE006855AB /* Frameworks */ = {
@@ -150,6 +162,7 @@
 		FC000100000000000000FF /* clawWithMobile */ = {
 			isa = PBXGroup;
 			children = (
+				1054C8282FAAFFFA0023C20C /* Video */,
 				FA000100000000000000FF /* clawWithMobileApp.swift */,
 				FA000200000000000000FF /* ContentView.swift */,
 				FA001500000000000000FF /* Assets.xcassets */,
@@ -213,6 +226,8 @@
 				FA001200000000000000FF /* SettingsView.swift */,
 				FA001300000000000000FF /* SkillCreatorView.swift */,
 				FA001400000000000000FF /* SkillPickerView.swift */,
+				FA001B00000000000000FF /* ImportGuidePopup.swift */,
+				FA001C00000000000000FF /* SplashVideoView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -249,6 +264,9 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				1054C8282FAAFFFA0023C20C /* Video */,
 			);
 			name = clawWithMobile;
 			packageProductDependencies = (
@@ -423,6 +441,8 @@
 				FB001200000000000000FF /* SettingsView.swift in Sources */,
 				FB001300000000000000FF /* SkillCreatorView.swift in Sources */,
 				FB001400000000000000FF /* SkillPickerView.swift in Sources */,
+				FB001B00000000000000FF /* ImportGuidePopup.swift in Sources */,
+				FB001C00000000000000FF /* SplashVideoView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -587,13 +607,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = clawWithMobile/clawWithMobile.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = BM726Z8FKD;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = clawWithMobile/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "龙虾";
+				INFOPLIST_KEY_CFBundleDisplayName = "聆拓";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -606,8 +626,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.clawWithMobile;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.mcpSwift;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -626,13 +646,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = clawWithMobile/clawWithMobile.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = BM726Z8FKD;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = clawWithMobile/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "龙虾";
+				INFOPLIST_KEY_CFBundleDisplayName = "聆拓";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -645,8 +665,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.clawWithMobile;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.mcpSwift;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -668,7 +688,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.clawWithMobileTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.LyntoTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -690,7 +710,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.clawWithMobileTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.LyntoTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -710,7 +730,7 @@
 				DEVELOPMENT_TEAM = BM726Z8FKD;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.clawWithMobileUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.LyntoUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -730,7 +750,7 @@
 				DEVELOPMENT_TEAM = BM726Z8FKD;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.clawWithMobileUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fjsand.LyntoUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
